@@ -22,7 +22,7 @@ jobs:
           - os: ubuntu-latest
             name: linux-x64-gcc
             archive: tar.gz
-          - os: macos-14
+          - os: macos-15
             name: macOS-arm64-clang
             archive: tar.gz
     runs-on: ${{ matrix.os }}
