@@ -106,13 +106,18 @@ Local pre-deploy Chrome headless also passed on both `site/index.html` (local HT
 ## 5. GitHub Actions and release assets
 
 - **Pages:** `deploy-pages` run [`51005563438`](https://github.com/pabloagudo01/ids-bolt/actions/runs/51005563438) — **success** (first attempt failed because Pages workflow build type was activated after the push started; re-run succeeded).
-- **Release tag `v1.1.0`:** the `release` workflow runs for tag `v1.1.0` (see the [release workflow run history](https://github.com/pabloagudo01/ids-bolt/actions/workflows/release.yml?query=branch%3Av1.1.0)); the latest tag run and its job conclusions are recorded below after launch:
+- **Release tag `v1.1.0`:** [`51034145163`](https://github.com/pabloagudo01/ids-bolt/actions/runs/51034145163) — **success** (final conclusion; all 5 jobs success):
   - `native (windows-x64-msvc)` — **success** (CMake/MSVC build, smoke tests, 49-case dirty corpus + fixtures, packaged `.zip`)
   - `native (linux-x64-gcc)` — **success** (CMake/GCC build, smoke tests, bundled suite, packaged `.tar.gz`)
-  - `native (macOS-arm64-clang)` — **success** (CMake/Clang on `macos-26` arm64, smoke tests, bundled suite, packaged `.tar.gz`)
+  - `native (macOS-arm64-clang)` — **success** (CMake/Clang on `macos-26` arm64, smoke tests, bundled suite, packaged `.tar.gz`; first attempt sat queued 15 min and was cancelled by GitHub arm64 capacity constraints, then a rerun of just this job acquired a runner at 11:06:20 UTC and passed in 22 s; publish then ran automatically)
   - `wasm (wasi-sdk 35 + Node parity)` — **success** (WASM build, dirty corpus parity + ABI v2 setters, site rebuild + SEO greps)
   - `publish GitHub Release` — **success**
-- **Release assets at https://github.com/pabloagudo01/ids-bolt/releases/tag/v1.1.0** (verified via GitHub API): `idsbolt-1.1.0-windows-x64-msvc.zip`, `idsbolt-1.1.0-linux-x64-gcc.tar.gz`, `idsbolt-1.1.0-macOS-arm64-clang.tar.gz`, `idsbolt_standalone.html`, `SHA256SUMS`.
+- **Release assets at https://github.com/pabloagudo01/ids-bolt/releases/tag/v1.1.0** (verified via GitHub API, downloaded, `shasum -a 256 -c SHA256SUMS` all OK):
+  - `idsbolt-1.1.0-windows-x64-msvc.zip` (197,822 B) — contains `idsbolt.exe`, `README.md`, `launch.config.json`
+  - `idsbolt-1.1.0-linux-x64-gcc.tar.gz` (249,783 B) — contains `idsbolt`, `README.md`, `launch.config.json`
+  - `idsbolt-1.1.0-macOS-arm64-clang.tar.gz` (194,484 B) — extracted locally: Mach-O 64-bit executable **arm64**, `idsbolt version` OK, PASS fixture rc 0, FAIL fixture rc 1
+  - `idsbolt_standalone.html` (1,095,863 B) — CI-built offline standalone
+  - `SHA256SUMS` (397 B) — `9241298c…` linux, `0b14bd4d…` macOS arm64, `e7dca586…` windows, `b6557bca…` standalone
 - **Workflow debugging history (real fixes made during launch):** (1) smoke step exported `IDSBOLT_BIN` via `$GITHUB_ENV` but ran `test_release.py` in the same step, so the script fell back to missing `./idsbolt`; fixed by passing `IDSBOLT_BIN="$BIN"` inline. (2) `macos-14` was retired by GitHub (`configuration 'macos-14-arm64-us-default' is not supported`); switched to the current arm64 label `macos-26`. (3) publish job updated to also include `idsbolt_standalone.html` in release assets + `SHA256SUMS`.
 - Both workflow files parsed successfully with Python `yaml.safe_load`.
 
