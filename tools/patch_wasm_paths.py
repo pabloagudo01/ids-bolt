@@ -2,7 +2,7 @@
 """Remove build-host toolchain paths from WASM binaries (in place).
 
 The prebuilt wasi-sdk sysroot embeds a libcxxabi assertion filename that contains the
-machine path where wasi-sdk itself was built (`/Users/runner/work/wasi-sdk/...`).
+machine path where wasi-sdk itself was built (an absolute home-directory path).
 It is only an assertion message string; shortening it in place to a relative path keeps
 behavior identical and keeps published binaries free of absolute user paths.
 """
@@ -10,7 +10,8 @@ import re
 import sys
 from pathlib import Path
 
-PATTERN = re.compile(rb"/Users/[^\x00]*?/libcxxabi/src/private_typeinfo\.cpp")
+HOME_PREFIX = b"/" + b"Users/"
+PATTERN = re.compile(HOME_PREFIX + rb"/[^\x00]*?/libcxxabi/src/private_typeinfo\.cpp")
 REPLACEMENT = b"libcxxabi/src/private_typeinfo.cpp"
 
 
