@@ -1,0 +1,193 @@
+{
+  "liveUrl": "https://pabloagudo01.github.io/ids-bolt/",
+  "repoUrl": "https://github.com/pabloagudo01/ids-bolt",
+  "chrome": "Chrome/159.0.8154.113",
+  "startedAt": "2026-12-22T10:11:18.050Z",
+  "http": {
+    "root": {
+      "url": "https://pabloagudo01.github.io/ids-bolt/",
+      "finalUrl": "https://pabloagudo01.github.io/ids-bolt/",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html; charset=utf-8",
+      "contentLengthHeader": "16480",
+      "bytes": 52231,
+      "sha256": "fac5ec48f635ad68a1783695fd6cb178b5a043866395ad7e02f2dafd5527f201",
+      "title": "Offline buildingSMART IDS 1.0 validator — private IFC IDS checker in browser | IDS-Bolt",
+      "hasPassSample": true,
+      "hasFailSample": true,
+      "noPlaceholders": true,
+      "hasProIssueCta": true,
+      "externalScriptOrLink": [
+        "<link rel=\"canonical\" href=\"https://pabloagudo01.github.io/ids-bolt/"
+      ]
+    },
+    "robots.txt": {
+      "url": "https://pabloagudo01.github.io/ids-bolt/robots.txt",
+      "finalUrl": "https://pabloagudo01.github.io/ids-bolt/robots.txt",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/plain; charset=utf-8",
+      "contentLengthHeader": "84",
+      "bytes": 84,
+      "sha256": "31ce60a2c8d45e1d7b1fc762079c0fc77544f0df07c17c748e4764b04bf0cf53",
+      "text": "User-agent: *\nAllow: /\nSitemap: https://pabloagudo01.github.io/ids-bolt/sitemap.xml\n"
+    },
+    "sitemap.xml": {
+      "url": "https://pabloagudo01.github.io/ids-bolt/sitemap.xml",
+      "finalUrl": "https://pabloagudo01.github.io/ids-bolt/sitemap.xml",
+      "status": 200,
+      "ok": true,
+      "contentType": "application/xml",
+      "contentLengthHeader": "231",
+      "bytes": 231,
+      "sha256": "fced87e05ad533de8374a73c9cae921042342b2736a7547e452c2ffef19a6dd7",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://pabloagudo01.github.io/ids-bolt/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n</urlset>\n"
+    },
+    "idsbolt_api.wasm": {
+      "url": "https://pabloagudo01.github.io/ids-bolt/idsbolt_api.wasm",
+      "finalUrl": "https://pabloagudo01.github.io/ids-bolt/idsbolt_api.wasm",
+      "status": 200,
+      "ok": true,
+      "contentType": "application/wasm",
+      "contentLengthHeader": "196130",
+      "bytes": 782743,
+      "sha256": "ac743fd55d56604aae4c597a015ebd41225db375836efca4cfb1df792de15ff1",
+      "matchesLocalSite": true
+    },
+    "idsbolt_standalone.html": {
+      "url": "https://pabloagudo01.github.io/ids-bolt/idsbolt_standalone.html",
+      "finalUrl": "https://pabloagudo01.github.io/ids-bolt/idsbolt_standalone.html",
+      "status": 200,
+      "ok": true,
+      "contentType": "text/html; charset=utf-8",
+      "contentLengthHeader": "310687",
+      "bytes": 1095935,
+      "sha256": "b95d36fe9da1861be5da7e549481a79ca4523a0cbb6d87040e4a8d7fc2f4a9d1",
+      "matchesLocalSite": true
+    }
+  },
+  "pages": {
+    "live": {
+      "label": "live",
+      "url": "https://pabloagudo01.github.io/ids-bolt/",
+      "steps": {
+        "samplePass": {
+          "badge": "PASS",
+          "status": "Done — validated locally in 4.1 ms. Nothing was uploaded.",
+          "body": "PASS\nVALIDATED IN\n4.1 ms\nIFC SCHEMA\nIFC4\nENTITIES\n15\nSPECIFICATIONS\n1 / 1 passed\nTOTAL FAILURES\n0\nDownload CSV\nDownload HTML Report\nDownload JSON\nExports re-run locally with limit 0 (all failures) and keep GUID, #STEP id, IFC type, facet and reason.\nSpecifications\n#\tSPECIFICATION\tRESULT\tAPPLICABLE\tFAILED ENTITIES\tFAILURES RECORDED\n1\t\nWall IsExternal\n\tPASS\t2\t0\t0\nFailures (0 shown)\nFilter\nSPECIFICAT"
+        },
+        "sampleFail": {
+          "badge": "FAIL",
+          "status": "Done — validated locally in 0.8 ms. Nothing was uploaded.",
+          "rows": [
+            [
+              "Wall LoadBearing",
+              "G000000000000000000010",
+              "#10",
+              "IfcWall",
+              "property",
+              "property requirement failed on #10 IfcWall [pset='Pset_WallCommon' baseName='LoadBearing']"
+            ],
+            [
+              "Wall LoadBearing",
+              "G000000000000000000011",
+              "#11",
+              "IfcWall",
+              "property",
+              "property requirement failed on #11 IfcWall [pset='Pset_WallCommon' baseName='LoadBearing']"
+            ]
+          ],
+          "headers": [
+            "SPECIFICATION",
+            "GLOBALID",
+            "#STEP ID",
+            "IFC TYPE",
+            "FACET",
+            "REASON"
+          ],
+          "csvBtn": true,
+          "htmlBtn": true,
+          "jsonBtn": true,
+          "searchVisible": {
+            "guid": 1,
+            "type": 2,
+            "none": 0
+          },
+          "ifcName": "sample_wall_fail.ifc",
+          "idsName": "sample_wall_loadbearing.ids"
+        },
+        "exports": {
+          "csvBytes": 1188507,
+          "csvLines": 7851,
+          "htmlBytes": 1653185,
+          "jsonBytes": 2054532,
+          "jsonTotal": 7832,
+          "schependomlaan": {
+            "csvBytes": 1188507,
+            "csvLines": 7851,
+            "htmlBytes": 1653185,
+            "jsonBytes": 2054532,
+            "jsonTotal": 7832
+          }
+        },
+        "limit": {
+          "badge": "FAIL",
+          "notice": "Display limited to the first 100 of 150 failures (limit 100). Downloads always include all failures; choose “All (0)” in the failure detail limit to see them all on screen too.",
+          "rows": 100,
+          "count": "Showing 100 of 100 returned failures (search filters the table).",
+          "exportCsvLines": 151
+        },
+        "limitAllRows": 150,
+        "dragDrop": {
+          "droppedName": "dropped.ifc"
+        },
+        "over200Warning": {
+          "hidden": false,
+          "text": "Warning: this IFC file is 201.00 MB, above the 200 MB safety limit. Validation runs entirely in memory with no file-size guard and may crash or exhaust this tab's memory. Click “Validate locally” to confirm, or choose a smaller file.",
+          "runDisabled": false
+        },
+        "schependomlaan": {
+          "badge": "FAIL",
+          "stats": {
+            "Validated in": "201.6 ms",
+            "IFC schema": "IFC2X3",
+            "Entities": "714,485",
+            "Specifications": "18 / 38 passed",
+            "Total failures": "7,832"
+          },
+          "rows": 100,
+          "firstRow": [
+            "Project requirements",
+            "344O7vICcwH8qAEnwJDjSU",
+            "#56",
+            "IfcProject",
+            "attribute",
+            "attribute requirement failed on #56 IfcProject []"
+          ],
+          "notice": "Display limited to the first 100 of 7832 failures (limit 100). Downloads always include all failures; choose “All (0)” in the failure detail limit to see them all on screen too.",
+          "status": "Done — validated locally in 201.6 ms. Nothing was uploaded.",
+          "wasmSize": "764.4 KB",
+          "specPassed": 18,
+          "specRows": 38,
+          "wallMsIncludingFileRead": 675,
+          "waitMs": 672,
+          "inTabMs": 201.6
+        }
+      },
+      "chrome": "Chrome/159.0.8154.113",
+      "screenshot": "tests/artifacts/live_live.png",
+      "network_requests": [
+        "https://pabloagudo01.github.io/ids-bolt/",
+        "https://pabloagudo01.github.io/ids-bolt/idsbolt_api.wasm"
+      ],
+      "external_requests": [],
+      "console_errors": [],
+      "ok": true,
+      "failures": []
+    }
+  },
+  "failures": [],
+  "ok": true,
+  "finishedAt": "2026-12-22T10:11:22.471Z"
+}

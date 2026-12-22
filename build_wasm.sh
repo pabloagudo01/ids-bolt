@@ -26,4 +26,5 @@ $CXX $FLAGS -mexec-model=reactor -Wl,-z,stack-size=8388608 -Wl,--export=idsbolt_
   -Wl,--export=idsbolt_wasm_set_max_failures -Wl,--export=idsbolt_wasm_set_max_file_mb \
   -Wl,--export=malloc -Wl,--export=free -Wl,--export-memory -Wl,--strip-debug \
   -o idsbolt_api.wasm src/wasm_api.cpp
+python3 tools/patch_wasm_paths.py idsbolt.wasm idsbolt_api.wasm
 ls -lh idsbolt.wasm idsbolt_api.wasm
