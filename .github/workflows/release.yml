@@ -44,7 +44,7 @@ jobs:
           "$BIN" version
           "$BIN" check tests/fixtures/pass/model.ifc tests/fixtures/pass/spec.ids --quiet
           "$BIN" check tests/fixtures/fail/model.ifc tests/fixtures/fail/spec.ids --json smoke.json --sarif smoke.sarif --html smoke.html --quiet || test $? -eq 1
-          python3 tools/test_release.py
+          IDSBOLT_BIN="$BIN" python3 tools/test_release.py
       - name: Package release archive
         shell: bash
         run: |
