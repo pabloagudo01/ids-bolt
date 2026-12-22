@@ -1,0 +1,12 @@
+﻿ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
+FILE_NAME('case.ifc','2026-12-21T00:00:00',(''),(''),'IDS-Bolt dirty corpus','','');
+FILE_SCHEMA(('IFC4'));
+EndSec;
+/* dirty corpus: comments and odd spacing */
+data;
+#1=IfcProject('G000000000000000000001',$,'Proj',$,$,$,$,$,$);
+#10=IfcWall('G000000000000000000010', /* inline comment */ $,'Wall-1',$,$,$,$,$,.STANDARD.);
+EndSec;
+END-ISO-10303-21;

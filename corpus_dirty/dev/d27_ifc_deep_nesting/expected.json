@@ -1,0 +1,7 @@
+{
+ "case": "d27_ifc_deep_nesting",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "nesting exceeds limit"
+}

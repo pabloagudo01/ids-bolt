@@ -1,0 +1,154 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  native:
+    name: native (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows-x64-msvc
+            archive: zip
+          - os: ubuntu-latest
+            name: linux-x64-gcc
+            archive: tar.gz
+          - os: macos-14
+            name: macOS-arm64-clang
+            archive: tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (CMake, C++17, zero external dependencies)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build native CLI
+        run: cmake --build build --config Release --parallel 1
+      - name: Smoke tests + bundled basic suite (49-case dirty corpus + fixtures)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -x build/Release/idsbolt.exe ]; then BIN="$PWD/build/Release/idsbolt.exe"
+          elif [ -x build/idsbolt.exe ]; then BIN="$PWD/build/idsbolt.exe"
+          elif [ -x build/idsbolt ]; then BIN="$PWD/build/idsbolt"
+          else echo "idsbolt binary not found"; exit 2; fi
+          echo "IDSBOLT_BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN" version
+          "$BIN" check tests/fixtures/pass/model.ifc tests/fixtures/pass/spec.ids --quiet
+          "$BIN" check tests/fixtures/fail/model.ifc tests/fixtures/fail/spec.ids --json smoke.json --sarif smoke.sarif --html smoke.html --quiet || test $? -eq 1
+          python3 tools/test_release.py
+      - name: Package release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [ -z "$VERSION" ] || [ "$VERSION" = "$GITHUB_REF_NAME" ]; then VERSION="1.1.0"; fi
+          NAME="idsbolt-${VERSION}-${{ matrix.name }}"
+          mkdir -p "dist/$NAME"
+          cp "$IDSBOLT_BIN" "dist/$NAME/"
+          cp README.md "dist/$NAME/"
+          cp launch.config.json "dist/$NAME/"
+          if [ -f LICENSE ]; then cp LICENSE "dist/$NAME/"; fi
+          if [ "${{ matrix.archive }}" = "zip" ]; then
+            (cd dist && 7z a "${NAME}.zip" "$NAME")
+          else
+            tar -czf "dist/${NAME}.tar.gz" -C dist "$NAME"
+          fi
+          ls -lh dist
+      - name: Upload packaged archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.name }}
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  wasm:
+    name: wasm (wasi-sdk 35 + Node parity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install wasi-sdk 35
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL -o wasi-sdk.tar.gz \
+            "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz"
+          mkdir -p "$RUNNER_TEMP/wasi-sdk"
+          tar -xzf wasi-sdk.tar.gz -C "$RUNNER_TEMP/wasi-sdk" --strip-components=1
+          WASI_DIR="$RUNNER_TEMP/wasi-sdk"
+          if [ ! -d "$WASI_DIR/share/wasi-sysroot/lib/wasm32-wasip1/noeh" ]; then echo "unexpected wasi-sdk layout"; ls -R "$WASI_DIR" | head -40; exit 1; fi
+          echo "WASI_SYSROOT=$WASI_DIR/share/wasi-sysroot" >> "$GITHUB_ENV"
+          echo "WASI_RESOURCE_DIR=$(ls -d "$WASI_DIR"/lib/clang/* | head -1)" >> "$GITHUB_ENV"
+          echo "WASI_CXX=$WASI_DIR/bin/clang++" >> "$GITHUB_ENV"
+      - name: Build idsbolt.wasm and idsbolt_api.wasm
+        run: sh build_wasm.sh
+      - name: Build native CLI for parity oracle
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release --parallel 1
+          cp build/idsbolt ./idsbolt
+      - name: Node WASM parity (bundled dirty corpus + ABI v2 setters)
+        run: node tools/wasm_parity.mjs --skip-suite
+      - name: Rebuild site with freshly built WASM and verify SEO files
+        run: |
+          python3 tools/build_site.py
+          test -s site/index.html
+          test -s site/idsbolt_standalone.html
+          test -s site/idsbolt_api.wasm
+          test -s site/robots.txt
+          test -s site/sitemap.xml
+          grep -q "offline buildingSMART IDS 1.0 validator" site/index.html
+          grep -q "private IFC IDS checker in browser" site/index.html
+          grep -q "no upload IFC validation" site/index.html
+      - name: Upload WASM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-dist
+          path: |
+            idsbolt.wasm
+            idsbolt_api.wasm
+            site/
+          if-no-files-found: error
+
+  publish:
+    name: publish GitHub Release (${{ github.ref_type }})
+    if: github.ref_type == 'tag'
+    needs: [native, wasm]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Collect archives and build SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          find artifacts -type f \( -name '*.zip' -o -name '*.tar.gz' -o -name 'idsbolt_standalone.html' \) -exec cp {} release-assets/ \;
+          (cd release-assets && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          ls -lh release-assets
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* --title "IDS-Bolt ${TAG#v}" --generate-notes
+          fi

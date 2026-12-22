@@ -1,0 +1,12 @@
+ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition [CoordinationView]'),'2;1');
+FILE_NAME('case.ifc','2026-12-21T00:00:00',(''),(''),'IDS-Bolt dirty corpus','','');
+FILE_SCHEMA(('IFC4'));
+ENDSEC;
+DATA;
+#1=IFCPROJECT('G000000000000000000001',$,'Proj',$,$,$,$,$,$);
+#2=IFCSITE('G000000000000000000002',$,'Site',$,$,$,$,$,.ELEMENT.,$,$,$,$,$);
+#3=IFCBUILDING('G000000000000000000003',$,'Building A',$,$,$,$,$,.ELEMENT.,$,$,$);
+#4=IFCBUILDINGSTOREY('G000000000000000000004',$,'Level 1',$,$,$,$,$,.ELEMENT.,$);
+#10=IFCWALL('G00000000

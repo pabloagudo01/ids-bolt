@@ -1,0 +1,13 @@
+{
+ "case": "h09_units_mm_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Length in metres",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

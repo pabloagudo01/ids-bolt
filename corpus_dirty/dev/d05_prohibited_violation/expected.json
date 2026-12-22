@@ -1,0 +1,13 @@
+{
+ "case": "d05_prohibited_violation",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "No walls allowed",
+   "passed": false,
+   "applicable": 2,
+   "failed": 2
+  }
+ ]
+}

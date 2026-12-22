@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pabloagudo01.github.io/ids-bolt/sitemap.xml

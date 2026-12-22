@@ -1,0 +1,7 @@
+{
+ "case": "d29_ifc_binary_garbage",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "IFC parse failed"
+}

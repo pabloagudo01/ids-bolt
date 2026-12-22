@@ -1,0 +1,7 @@
+{
+ "case": "d28_ifc_empty_file",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "empty IFC file"
+}

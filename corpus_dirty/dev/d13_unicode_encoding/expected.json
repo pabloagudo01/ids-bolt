@@ -1,0 +1,13 @@
+{
+ "case": "d13_unicode_encoding",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Accented name",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

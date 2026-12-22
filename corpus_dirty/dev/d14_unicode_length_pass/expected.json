@@ -1,0 +1,13 @@
+{
+ "case": "d14_unicode_length_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Four codepoints",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

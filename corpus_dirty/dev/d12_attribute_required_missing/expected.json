@@ -1,0 +1,13 @@
+{
+ "case": "d12_attribute_required_missing",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Required description",
+   "passed": false,
+   "applicable": 2,
+   "failed": 2
+  }
+ ]
+}

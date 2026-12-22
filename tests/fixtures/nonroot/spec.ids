@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info><title>IDS-Bolt tests</title><version>1.0</version></info>
+  <specifications>
+<specification name="Point has Name" ifcVersion="IFC4"><applicability maxOccurs="unbounded"><entity><name><simpleValue>IFCCARTESIANPOINT</simpleValue></name></entity></applicability><requirements><attribute><name><simpleValue>Name</simpleValue></name></attribute></requirements></specification>
+  </specifications>
+</ids>

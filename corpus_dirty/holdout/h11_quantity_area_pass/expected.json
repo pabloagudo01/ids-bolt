@@ -1,0 +1,13 @@
+{
+ "case": "h11_quantity_area_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Net side area",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info><title>IDS-Bolt dirty corpus case</title><version>1.0</version></info>
+  <specifications>
+<specification name="Timber grade" ifcVersion="IFC2X3"><applicability maxOccurs="unbounded"><entity><name><simpleValue>IFCMATERIAL</simpleValue></name></entity></applicability><requirements><property dataType="IFCLABEL"><propertySet><simpleValue>Custom_Timber</simpleValue></propertySet><baseName><simpleValue>Grade</simpleValue></baseName><value><simpleValue>C24</simpleValue></value></property></requirements></specification>
+  </specifications>
+</ids>

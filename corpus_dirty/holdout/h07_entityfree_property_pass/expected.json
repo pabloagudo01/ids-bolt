@@ -1,0 +1,13 @@
+{
+ "case": "h07_entityfree_property_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Walls by property ok",
+   "passed": true,
+   "applicable": 2,
+   "failed": 0
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "case": "d01_wall_pset_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Wall IsExternal",
+   "passed": true,
+   "applicable": 2,
+   "failed": 0
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "case": "d07_entity_pattern_or",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Walls via OR pattern",
+   "passed": true,
+   "applicable": 2,
+   "failed": 0
+  }
+ ]
+}

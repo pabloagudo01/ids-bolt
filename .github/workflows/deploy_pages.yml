@@ -1,0 +1,45 @@
+name: deploy-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "site_src/**"
+      - "launch.config.json"
+      - "tools/build_site.py"
+      - ".github/workflows/deploy_pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify static site files exist
+        run: |
+          set -euo pipefail
+          test -s site/index.html
+          test -s site/idsbolt_standalone.html
+          test -s site/idsbolt_api.wasm
+          test -s site/robots.txt
+          test -s site/sitemap.xml
+          ls -lh site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

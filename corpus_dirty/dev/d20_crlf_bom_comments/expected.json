@@ -1,0 +1,13 @@
+{
+ "case": "d20_crlf_bom_comments",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Wall-1 exists",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

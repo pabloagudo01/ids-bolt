@@ -1,0 +1,25 @@
+{
+ "case": "d23_multiple_specs",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Wall names",
+   "passed": true,
+   "applicable": 2,
+   "failed": 0
+  },
+  {
+   "name": "Doors optional",
+   "passed": true,
+   "applicable": 0,
+   "failed": 0
+  },
+  {
+   "name": "No slabs",
+   "passed": true,
+   "applicable": 0,
+   "failed": 0
+  }
+ ]
+}

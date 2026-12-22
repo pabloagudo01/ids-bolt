@@ -1,0 +1,9 @@
+{
+  "version": "1.1.0",
+  "contact_email": "",
+  "repo_url": "https://github.com/pabloagudo01/ids-bolt",
+  "site_url": "https://pabloagudo01.github.io/ids-bolt",
+  "pro_issue_title": "IDS-Bolt Pro / team interest",
+  "pro_issue_body": "Hi! I am interested in IDS-Bolt for my team.\n\n- Use case (rule packs / corporate reports / support / Windows-CI licensing / other):\n- Team size:\n- Current IDS/IFC workflow:\n\nPlease do not include confidential model data or personal details you do not want public on GitHub.",
+  "repo_package_version": "1.1.0"
+}

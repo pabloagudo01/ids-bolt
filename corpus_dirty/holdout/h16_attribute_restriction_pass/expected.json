@@ -1,0 +1,13 @@
+{
+ "case": "h16_attribute_restriction_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Regex attribute",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

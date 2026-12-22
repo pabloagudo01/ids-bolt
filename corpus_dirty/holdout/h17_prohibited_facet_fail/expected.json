@@ -1,0 +1,13 @@
+{
+ "case": "h17_prohibited_facet_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "IsExternal prohibited",
+   "passed": false,
+   "applicable": 1,
+   "failed": 1
+  }
+ ]
+}

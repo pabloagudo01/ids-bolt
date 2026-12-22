@@ -1,0 +1,7 @@
+{
+ "case": "d25_ifc_truncated",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "IFC parse failed"
+}

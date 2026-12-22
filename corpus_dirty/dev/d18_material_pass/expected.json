@@ -1,0 +1,13 @@
+{
+ "case": "d18_material_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Concrete walls",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

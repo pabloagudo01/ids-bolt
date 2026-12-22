@@ -1,0 +1,7 @@
+{
+ "case": "h18_ids_invalid_xml",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "IDS parse failed"
+}

@@ -1,0 +1,13 @@
+{
+ "case": "d19_partof_aggregates_partial_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Walls in assembly",
+   "passed": false,
+   "applicable": 2,
+   "failed": 1
+  }
+ ]
+}

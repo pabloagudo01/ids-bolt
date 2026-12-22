@@ -1,0 +1,13 @@
+{
+ "case": "d08_predefined_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Standard walls",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

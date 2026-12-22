@@ -1,0 +1,1 @@
+<?xml version="1.0"?><ids xmlns="http://standards.buildingsmart.org/IDS"><info><title>x</title></info><specifications><specification name="x" ifcVersion="IFC4"><applicability maxOccurs="unbounded"><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability></ids:ids>

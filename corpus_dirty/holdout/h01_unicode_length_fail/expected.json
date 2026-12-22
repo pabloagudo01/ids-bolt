@@ -1,0 +1,13 @@
+{
+ "case": "h01_unicode_length_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Five codepoints",
+   "passed": false,
+   "applicable": 1,
+   "failed": 1
+  }
+ ]
+}

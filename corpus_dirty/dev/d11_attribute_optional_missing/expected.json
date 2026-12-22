@@ -1,0 +1,13 @@
+{
+ "case": "d11_attribute_optional_missing",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Optional description",
+   "passed": true,
+   "applicable": 2,
+   "failed": 0
+  }
+ ]
+}

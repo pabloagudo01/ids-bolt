@@ -1,0 +1,13 @@
+{
+ "case": "h03_ifc2x3_type_pset_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "IFC2X3 type pset",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

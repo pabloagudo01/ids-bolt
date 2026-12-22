@@ -1,0 +1,13 @@
+{
+ "case": "d10_attribute_name_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Wall names",
+   "passed": true,
+   "applicable": 2,
+   "failed": 0
+  }
+ ]
+}

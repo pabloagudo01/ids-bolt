@@ -1,0 +1,13 @@
+{
+ "case": "d03_required_no_applicable",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Columns required",
+   "passed": false,
+   "applicable": 0,
+   "failed": 0
+  }
+ ]
+}

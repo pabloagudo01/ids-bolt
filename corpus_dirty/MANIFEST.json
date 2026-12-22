@@ -1,0 +1,896 @@
+{
+ "corpus": "IDS-Bolt dirty corpus",
+ "version": 1,
+ "cases": [
+  {
+   "name": "d01_wall_pset_pass",
+   "split": "dev",
+   "title": "Type/occurrence property set passes on both walls",
+   "tags": [
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d02_wall_pset_fail",
+   "split": "dev",
+   "title": "Missing property fails every applicable wall",
+   "tags": [
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d03_required_no_applicable",
+   "split": "dev",
+   "title": "Required specification fails with zero applicable elements",
+   "tags": [
+    "specification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d04_optional_no_applicable",
+   "split": "dev",
+   "title": "Optional specification passes with zero applicable elements",
+   "tags": [
+    "specification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d05_prohibited_violation",
+   "split": "dev",
+   "title": "Prohibited specification fails when applicability matches",
+   "tags": [
+    "specification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d06_prohibited_clean",
+   "split": "dev",
+   "title": "Prohibited specification passes when nothing matches",
+   "tags": [
+    "specification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d07_entity_pattern_or",
+   "split": "dev",
+   "title": "Multiple entity name patterns are OR-ed",
+   "tags": [
+    "entity",
+    "restriction",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d08_predefined_pass",
+   "split": "dev",
+   "title": "Predefined type STANDARD selects the matching wall",
+   "tags": [
+    "entity",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d09_predefined_fail",
+   "split": "dev",
+   "title": "Predefined type mismatch leaves zero applicable walls",
+   "tags": [
+    "entity",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d10_attribute_name_pass",
+   "split": "dev",
+   "title": "Attribute Name regex matches both walls",
+   "tags": [
+    "attribute",
+    "restriction",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d11_attribute_optional_missing",
+   "split": "dev",
+   "title": "Optional attribute passes when the attribute is null",
+   "tags": [
+    "attribute",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d12_attribute_required_missing",
+   "split": "dev",
+   "title": "Required attribute fails when the value is null",
+   "tags": [
+    "attribute",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d13_unicode_encoding",
+   "split": "dev",
+   "title": "STEP \\X2\\ escape matches UTF-8 IDS simpleValue",
+   "tags": [
+    "encoding",
+    "attribute",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d14_unicode_length_pass",
+   "split": "dev",
+   "title": "length=4 counts Unicode code points, not UTF-8 bytes",
+   "tags": [
+    "encoding",
+    "restriction",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d15_tolerance_inside_pass",
+   "split": "dev",
+   "title": "Equality value inside floating-point tolerance passes (1.000001 vs 1.0)",
+   "tags": [
+    "tolerance",
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d17_classification_pass",
+   "split": "dev",
+   "title": "Classification system and reference match via IfcRelAssociatesClassification",
+   "tags": [
+    "classification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d18_material_pass",
+   "split": "dev",
+   "title": "Material facet matches IfcMaterial associated to the wall",
+   "tags": [
+    "material",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d19_partof_aggregates_partial_fail",
+   "split": "dev",
+   "title": "partOf with explicit relation applies only to aggregated wall",
+   "tags": [
+    "partOf",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d20_crlf_bom_comments",
+   "split": "dev",
+   "title": "BOM, CRLF, inline comments, mixed-case keywords and entity names",
+   "tags": [
+    "encoding",
+    "syntax",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d21_unknown_schema_fallback",
+   "split": "dev",
+   "title": "Unknown FILE_SCHEMA falls back to IFC4 with warning instead of crashing",
+   "tags": [
+    "robustness",
+    "valid",
+    "fallback"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "Documented lenient policy: unknown schema token defaults to IFC4 tables and emits a warning.",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d22_empty_data_section",
+   "split": "dev",
+   "title": "Empty DATA section is a valid model; optional spec passes",
+   "tags": [
+    "robustness",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d23_multiple_specs",
+   "split": "dev",
+   "title": "Three specifications in one document aggregate to overall PASS",
+   "tags": [
+    "specification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d24_ids_unknown_facet",
+   "split": "dev",
+   "title": "Unknown IDS facet is a clean IDS parse error (exit 2)",
+   "tags": [
+    "invalid_ids",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d25_ifc_truncated",
+   "split": "dev",
+   "title": "Truncated IFC file is rejected cleanly (exit 2)",
+   "tags": [
+    "invalid_ifc",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d26_ifc_missing_schema",
+   "split": "dev",
+   "title": "Missing FILE_SCHEMA header is rejected cleanly (exit 2)",
+   "tags": [
+    "invalid_ifc",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d27_ifc_deep_nesting",
+   "split": "dev",
+   "title": "Pathological 600-level list nesting is rejected without stack overflow",
+   "tags": [
+    "invalid_ifc",
+    "robustness",
+    "adversarial"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d28_ifc_empty_file",
+   "split": "dev",
+   "title": "Zero-byte IFC file is rejected cleanly (exit 2)",
+   "tags": [
+    "invalid_ifc",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "d29_ifc_binary_garbage",
+   "split": "dev",
+   "title": "Binary garbage is rejected cleanly (exit 2)",
+   "tags": [
+    "invalid_ifc",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h01_unicode_length_fail",
+   "split": "holdout",
+   "title": "length=5 rejects a 4-codepoint Unicode value despite 5 UTF-8 bytes",
+   "tags": [
+    "encoding",
+    "restriction",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h02_range_exclusive_strict_fail",
+   "split": "holdout",
+   "title": "Ranges are strict: equality tolerance never applies to minExclusive",
+   "tags": [
+    "tolerance",
+    "restriction",
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h03_ifc2x3_type_pset_pass",
+   "split": "holdout",
+   "title": "IFC2X3 occurrence inherits property set from IfcWallType",
+   "tags": [
+    "property",
+    "valid",
+    "ifc2x3"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h04_ifc2x3_extended_material_properties_pass",
+   "split": "holdout",
+   "title": "IFC2X3 IfcExtendedMaterialProperties exposes a property set on IfcMaterial",
+   "tags": [
+    "property",
+    "material",
+    "valid",
+    "ifc2x3"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "IfcTester 0.9.0.post1 raises AttributeError on this official test pattern (see ifctester_official_suite.json).",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h05_ifc4x3_road_pass",
+   "split": "holdout",
+   "title": "IFC4X3_ADD2 IfcRoad entity is parsed and matched",
+   "tags": [
+    "entity",
+    "valid",
+    "ifc4x3"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h06_entityfree_property_fail",
+   "split": "holdout",
+   "title": "Entity-free applicability (property facet) scopes elements and fails requirement",
+   "tags": [
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h07_entityfree_property_pass",
+   "split": "holdout",
+   "title": "Entity-free applicability (property facet) passes when requirement holds",
+   "tags": [
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h08_attribute_only_applicability_pass",
+   "split": "holdout",
+   "title": "Attribute-only applicability selects the single matching wall",
+   "tags": [
+    "attribute",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h09_units_mm_pass",
+   "split": "holdout",
+   "title": "Millimetre project value 2000 mm converts to 2 m and matches IDS 2",
+   "tags": [
+    "units",
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h10_units_mm_wrong_value_fail",
+   "split": "holdout",
+   "title": "Millimetre project value 2000 mm does not match IDS 2000 (metres)",
+   "tags": [
+    "units",
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h11_quantity_area_pass",
+   "split": "holdout",
+   "title": "IfcElementQuantity IfcQuantityArea matches dataType IFCAREAMEASURE",
+   "tags": [
+    "quantity",
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h12_classification_type_inherited_pass",
+   "split": "holdout",
+   "title": "Classification on IfcWallType is inherited by the occurrence",
+   "tags": [
+    "classification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h13_classification_occurrence_override_fail",
+   "split": "holdout",
+   "title": "Occurrence classification overrides type classification per system",
+   "tags": [
+    "classification",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h14_material_layer_set_pass",
+   "split": "holdout",
+   "title": "Material facet finds IfcMaterial inside IfcMaterialLayerSetUsage",
+   "tags": [
+    "material",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h15_partof_storey_default_pass",
+   "split": "holdout",
+   "title": "Default partOf relation follows spatial containment to storey",
+   "tags": [
+    "partOf",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h16_attribute_restriction_pass",
+   "split": "holdout",
+   "title": "Attribute name regex and value regex both match",
+   "tags": [
+    "attribute",
+    "restriction",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h17_prohibited_facet_fail",
+   "split": "holdout",
+   "title": "Prohibited property facet fails because IsExternal exists",
+   "tags": [
+    "property",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 1,
+   "passed": false,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h18_ids_invalid_xml",
+   "split": "holdout",
+   "title": "Malformed IDS XML (mismatched closing tag) is rejected cleanly (exit 2)",
+   "tags": [
+    "invalid_ids",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h19_ifc_syntax_error",
+   "split": "holdout",
+   "title": "Missing comma in entity argument list is rejected cleanly (exit 2)",
+   "tags": [
+    "invalid_ifc",
+    "robustness"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h20_ifc_huge_entity_id",
+   "split": "holdout",
+   "title": "Oversized entity id is rejected before allocation (exit 2)",
+   "tags": [
+    "invalid_ifc",
+    "robustness",
+    "adversarial"
+   ],
+   "exit_code": 2,
+   "passed": null,
+   "notes": "",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  },
+  {
+   "name": "h21_duplicate_ids_last_wins",
+   "split": "holdout",
+   "title": "Duplicate entity id is deterministic (last definition wins) and does not crash",
+   "tags": [
+    "robustness",
+    "syntax",
+    "valid",
+    "ifc4"
+   ],
+   "exit_code": 0,
+   "passed": true,
+   "notes": "Non-standard dirty input: parser accepts duplicates deterministically with last-wins and records a warning.",
+   "files": [
+    "model.ifc",
+    "spec.ids",
+    "expected.json"
+   ]
+  }
+ ]
+}

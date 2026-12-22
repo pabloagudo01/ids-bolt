@@ -1,0 +1,7 @@
+{
+ "case": "d24_ids_unknown_facet",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "unknown IDS facet"
+}

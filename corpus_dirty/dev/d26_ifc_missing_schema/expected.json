@@ -1,0 +1,7 @@
+{
+ "case": "d26_ifc_missing_schema",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "missing FILE_SCHEMA"
+}

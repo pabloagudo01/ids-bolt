@@ -1,0 +1,7 @@
+{
+ "case": "h19_ifc_syntax_error",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "IFC parse failed"
+}

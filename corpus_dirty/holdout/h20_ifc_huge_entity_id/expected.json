@@ -1,0 +1,7 @@
+{
+ "case": "h20_ifc_huge_entity_id",
+ "exit_code": 2,
+ "passed": null,
+ "specs": [],
+ "error_contains": "entity id too large"
+}

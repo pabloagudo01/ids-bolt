@@ -1,0 +1,13 @@
+{
+ "case": "h02_range_exclusive_strict_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Strict exclusive range",
+   "passed": false,
+   "applicable": 1,
+   "failed": 1
+  }
+ ]
+}

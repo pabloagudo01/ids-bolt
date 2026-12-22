@@ -1,0 +1,13 @@
+{
+ "case": "d06_prohibited_clean",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "No doors allowed",
+   "passed": true,
+   "applicable": 0,
+   "failed": 0
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <info><title>IDS-Bolt dirty corpus case</title><version>1.0</version></info>
+  <specifications>
+<specification name="Regex attribute" ifcVersion="IFC4"><applicability maxOccurs="unbounded"><entity><name><simpleValue>IFCWALL</simpleValue></name></entity></applicability><requirements><attribute><name><xs:restriction base="xs:string"><xs:pattern value="[Nn]ame"/></xs:restriction></name><value><xs:restriction base="xs:string"><xs:pattern value="Wall-[0-9]+"/></xs:restriction></value></attribute></requirements></specification>
+  </specifications>
+</ids>

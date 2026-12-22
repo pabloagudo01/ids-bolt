@@ -1,0 +1,13 @@
+{
+ "case": "d09_predefined_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Plumbing walls",
+   "passed": false,
+   "applicable": 0,
+   "failed": 0
+  }
+ ]
+}

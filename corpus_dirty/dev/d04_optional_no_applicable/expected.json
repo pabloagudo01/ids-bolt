@@ -1,0 +1,13 @@
+{
+ "case": "d04_optional_no_applicable",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Columns optional",
+   "passed": true,
+   "applicable": 0,
+   "failed": 0
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "case": "h06_entityfree_property_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Walls by property",
+   "passed": false,
+   "applicable": 2,
+   "failed": 2
+  }
+ ]
+}

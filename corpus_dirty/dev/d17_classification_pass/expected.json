@@ -1,0 +1,13 @@
+{
+ "case": "d17_classification_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Uniclass walls",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

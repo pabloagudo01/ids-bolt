@@ -1,0 +1,13 @@
+{
+ "case": "h05_ifc4x3_road_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Road entity",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

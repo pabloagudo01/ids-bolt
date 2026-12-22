@@ -1,0 +1,13 @@
+{
+ "case": "h21_duplicate_ids_last_wins",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Second definition",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

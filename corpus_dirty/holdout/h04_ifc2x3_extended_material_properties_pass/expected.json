@@ -1,0 +1,13 @@
+{
+ "case": "h04_ifc2x3_extended_material_properties_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Timber grade",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

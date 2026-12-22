@@ -1,0 +1,13 @@
+{
+ "case": "d22_empty_data_section",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Optional walls",
+   "passed": true,
+   "applicable": 0,
+   "failed": 0
+  }
+ ]
+}

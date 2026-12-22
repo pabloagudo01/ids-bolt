@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline buildingSMART IDS 1.0 validator — private IFC IDS checker in browser | IDS-Bolt</title>
+<meta name="description" content="Offline buildingSMART IDS 1.0 validator and private IFC IDS checker in browser with no upload IFC validation. Check IFC2X3, IFC4 and IFC4X3 models locally against IDS 1.0; export failures with GlobalId as CSV, printable HTML, JSON or SARIF.">
+<meta name="keywords" content="offline buildingSMART IDS 1.0 validator, private IFC IDS checker in browser, no upload IFC validation, IDS validator, IFC checker, GlobalId, SARIF">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pabloagudo01.github.io/ids-bolt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IDS-Bolt">
+<meta property="og:title" content="IDS-Bolt — offline buildingSMART IDS 1.0 validator in your browser">
+<meta property="og:description" content="Private IFC IDS checker in browser. No upload IFC validation, no signup, no backend, 0 external requests. Download failures with GlobalId as CSV, HTML, JSON or SARIF.">
+<meta property="og:url" content="https://pabloagudo01.github.io/ids-bolt/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IDS-Bolt — offline buildingSMART IDS 1.0 validator">
+<meta name="twitter:description" content="Private IFC IDS checker in browser with no upload IFC validation. 334/334 official IDS 1.0 cases; 49 MB model in ~181 ms in Chrome.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "IDS-Bolt",
+  "softwareVersion": "1.1.0",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Building information modelling validation",
+  "operatingSystem": "Web browser (WebAssembly), Windows x64, Linux x64, macOS arm64",
+  "url": "https://pabloagudo01.github.io/ids-bolt/",
+  "description": "Offline buildingSMART IDS 1.0 validator: a private IFC IDS checker in browser with no upload IFC validation, local CSV/HTML/JSON/SARIF exports and a zero-dependency C++17 CLI.",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "featureList": [
+    "Offline buildingSMART IDS 1.0 validation",
+    "Private IFC IDS checker in browser",
+    "No upload IFC validation",
+    "GlobalId (GUID) and #STEP id in every failure",
+    "CSV, printable HTML, JSON and SARIF 2.1.0 exports",
+    "334/334 official buildingSMART IDS 1.0 test cases"
+  ]
+}
+</script>
+<style>
+  :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2e; --panel2:#16243a; --line:#24354f; --txt:#e6edf7; --muted:#93a4bc; --ok:#34d399; --okbg:#063b2e; --bad:#f87171; --badbg:#4c1515; --accent:#60a5fa; --warn:#fbbf24; --warnbg:#3b2a08; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 20px 56px; }
+  header h1 { margin:0 0 6px; font-size: 27px; letter-spacing:-.02em; }
+  header p { margin: 4px 0; color: var(--muted); }
+  .topnav { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:10px; font-size:13.5px; }
+  .topnav a { color: var(--accent); text-decoration:none; }
+  .topnav a:hover { text-decoration:underline; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:999px; background:#0f2a4a; color:#bfdbfe; font-size:12px; font-weight:600; margin-right:6px; }
+  section { margin-top: 34px; }
+  h2.sec { font-size: 20px; margin: 0 0 12px; letter-spacing:-.01em; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .drop { background: var(--panel); border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px; transition: border-color .15s, background .15s; cursor: pointer; position: relative; }
+  .drop.over { border-color: var(--accent); background: #13233a; }
+  .drop.filled { border-style: solid; border-color: #2c4a6e; }
+  .drop h3 { margin: 0 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .drop .fname { font-size: 16px; font-weight: 600; margin: 6px 0 2px; overflow-wrap: anywhere; }
+  .drop .meta { color: var(--muted); font-size: 13px; }
+  .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+  button { font: inherit; font-weight: 600; border-radius: 9px; padding: 9px 15px; border: 1px solid var(--line); background: var(--panel2); color: var(--txt); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: #1d4ed8; border-color: #2563eb; color: #fff; }
+  button.primary:hover:not(:disabled) { background: #2563eb; }
+  .samples { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; }
+  .samples button { padding: 6px 11px; font-size: 13px; font-weight: 500; }
+  .options { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:14px; color:var(--muted); font-size:13px; }
+  .options select { font: inherit; background: var(--panel2); color: var(--txt); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; }
+  .warn { margin-top: 12px; background: var(--warnbg); border: 1px solid #b45309; color: #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  #status { margin-top: 14px; color: var(--muted); font-size: 13px; min-height: 20px; }
+  #status.err { color: var(--bad); }
+  #results { margin-top: 18px; }
+  .summary { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .badge { font-weight: 800; font-size: 20px; padding: 8px 18px; border-radius: 999px; letter-spacing: .04em; }
+  .badge.pass { background: var(--okbg); color: var(--ok); border: 1px solid #10b981; }
+  .badge.fail { background: var(--badbg); color: #fecaca; border: 1px solid #ef4444; }
+  .stats { display: flex; flex-wrap: wrap; gap: 22px; flex: 1; }
+  .stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .stat .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .exports { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+  .exports .hint { color:var(--muted); font-size:12.5px; }
+  .notice { margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: #172554; border: 1px solid #1d4ed8; color: #bfdbfe; font-size: 13px; }
+  .tablewrap { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #0e1a2c; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .guid { word-break: break-all; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+  .chip.pass { background: var(--okbg); color: var(--ok); }
+  .chip.fail { background: var(--badbg); color: #fecaca; }
+  .tablehead { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-top:18px; }
+  .tablehead h3 { margin:0; font-size:16px; }
+  .search { display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--muted); font-size:13px; }
+  .search input { font: inherit; width: 300px; max-width: 70vw; background: var(--panel2); color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .cols { display:grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; } }
+  ul.tight { margin: 8px 0 0 18px; padding: 0; }
+  ul.tight li { margin: 4px 0; }
+  .kv { display:grid; grid-template-columns: 170px 1fr; gap:6px 12px; font-size:13.5px; }
+  .kv .k { color: var(--muted); }
+  .price-table td:first-child { width: 42%; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+  a.btn { display:inline-block; font-weight:600; border-radius:9px; padding:9px 15px; border:1px solid var(--line); background:var(--panel2); color:var(--txt); text-decoration:none; font-size:14px; }
+  a.btn:hover { border-color:var(--accent); }
+  a.btn.accent { background:#1d4ed8; border-color:#2563eb; color:#fff; }
+  a { color: var(--accent); }
+  .foot { margin-top: 30px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .foot p { margin: 6px 0; }
+  .legal { background: #0e1626; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color:#b6c2d4; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>IDS-Bolt <span style="font-weight:400;color:var(--muted)">— offline buildingSMART IDS 1.0 validator</span></h1>
+    <p><span class="pill">100% local</span><span class="pill">no upload</span><span class="pill">no signup</span><span class="pill">no backend</span><span class="pill">version 1.1.0</span></p>
+    <p>A private IFC IDS checker in your browser: drop an IFC model (IFC2X3 / IFC4 / IFC4X3) and a buildingSMART IDS 1.0 file. Validation runs entirely inside this tab with a zero-dependency C++17 engine compiled to WebAssembly. Your files never leave this device.</p>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#validator">Validator</a>
+      <a href="#proof">Reproducible results</a>
+      <a href="#pricing">Free vs Pro</a>
+      <a href="https://github.com/pabloagudo01/ids-bolt" id="repoNav" rel="noopener">Source &amp; CLI</a>
+      <a href="idsbolt_standalone.html" id="offlineLink" download>Download offline HTML</a>
+    </nav>
+  </header>
+
+  <section id="validator" aria-labelledby="validatorTitle">
+    <h2 class="sec" id="validatorTitle">Validate IFC against IDS locally</h2>
+    <div class="grid">
+      <div class="drop" id="dropIfc" tabindex="0" role="button" aria-label="Choose IFC model">
+        <h3>1 · IFC model (.ifc)</h3>
+        <div class="fname" id="ifcName">Drop a .ifc file here or click</div>
+        <div class="meta" id="ifcMeta">STEP / ISO 10303-21 · IFC2X3 / IFC4 / IFC4X3</div>
+        <input type="file" id="ifcInput" accept=".ifc,application/octet-stream">
+      </div>
+      <div class="drop" id="dropIds" tabindex="0" role="button" aria-label="Choose IDS specification">
+        <h3>2 · IDS specification (.ids)</h3>
+        <div class="fname" id="idsName">Drop a .ids file here or click</div>
+        <div class="meta" id="idsMeta">buildingSMART IDS 1.0 XML</div>
+        <input type="file" id="idsInput" accept=".ids,.xml,application/xml,text/xml">
+      </div>
+    </div>
+    <div id="sizeWarn" class="warn" hidden></div>
+
+    <div class="actions">
+      <button class="primary" id="runBtn" disabled>Validate locally</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+    <div class="samples">
+      No files at hand?
+      <button id="samplePass" type="button">Load sample: PASS</button>
+      <button id="sampleFail" type="button">Load sample: FAIL</button>
+    </div>
+    <div class="options">
+      <label for="limitSel">Failure detail limit:
+        <select id="limitSel">
+          <option value="100" selected>100 (default summary)</option>
+          <option value="250">250</option>
+          <option value="500">500</option>
+          <option value="0">All (0 — unlimited, full detail)</option>
+        </select>
+      </label>
+      <span>Downloads always re-run locally with limit 0, so CSV, HTML and JSON exports include <b>every</b> failure.</span>
+    </div>
+
+    <div id="status" role="status"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="proof" aria-labelledby="proofTitle">
+    <h2 class="sec" id="proofTitle">Reproducible results, no cache tricks</h2>
+    <div class="cols">
+      <div class="card">
+        <h3 style="margin:0 0 8px">Official conformance and hostile benchmark</h3>
+        <div class="kv">
+          <div class="k">Official IDS 1.0 suite</div><div><b>334/334</b> IDS-Bolt (0 errors) vs <b>312/334</b> IfcTester 0.9.0 / IfcOpenShell 0.9.0.post1 (21 wrong verdicts + 1 crash).</div>
+          <div class="k">IfcTester 21 + 1</div><div>14 float tolerance (<code>ε=1e-6</code>), 3 integers-as-decimals, 2 regex OR, 1 optional null attribute, 1 spec/facet optionality, 1 IFC2X3 <code>AttributeError</code>.</div>
+          <div class="k">49 MB in the browser</div><div><b>~181 ms</b> in Chrome 159 (stock, <code>file://</code>, in-tab) for Schependomlaan.ifc (714,485 entities) + 38 specs; 634 ms including file read. 18/38 specs pass.</div>
+          <div class="k">Native CLI benchmark</div><div><b>10.80×–22.55×</b> faster than IfcTester per run across benchmark models; the conservative <b>in-process API comparison is 6.55×</b> (IfcTester imported in-process vs IDS-Bolt fresh process).</div>
+          <div class="k">Out-of-sample real IFC</div><div>35/35 real buildingSMART sample files parsed; 1,330/1,330 specification comparisons with zero discrepancies (0.439 s vs 15.475 s).</div>
+          <div class="k">Holdout</div><div>18/18 valid cases correct vs 10/18 full agreement for IfcTester; invalid inputs rejected 3/3 vs 2/3.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px">Honest limitations</h3>
+        <ul class="tight">
+          <li><code>totalDigits</code>, <code>fractionDigits</code> and <code>whiteSpace</code> restrictions are accepted but <b>not enforced</b> yet.</li>
+          <li>No third-party Solibri or xBIM audit has been recorded; the conformance evidence is the public buildingSMART suite plus reproducible local benchmarks.</li>
+          <li>Browser testing is Chrome 159 and Node WASM; Firefox, Safari and mobile browsers are not yet verified.</li>
+          <li>IFC files above 200 MB are blocked by default in the CLI and trigger an explicit warning in the browser. Models larger than the 49 MB Schependomlaan browser test are not yet measured.</li>
+          <li>Beta software, no SLA. Reports show the exact failure limit and never hide truncation.</li>
+        </ul>
+        <p class="small muted" style="margin-top:10px">Reproduce with <code>python3 tools/bench_hostile.py</code> and <code>./demo_30s.sh</code> in the source repository.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricingTitle">
+    <h2 class="sec" id="pricingTitle">Free vs Pro — honest status</h2>
+    <div class="card">
+      <p class="small" style="margin-top:0">The free tool is fully usable without an account, email or card. <b>Pro is a plan, not a product on sale yet</b>; SARIF 2.1.0 output is implemented in this release as the first real Pro/CI-track capability and is included in the beta.</p>
+      <div class="tablewrap">
+        <table class="price-table">
+          <thead><tr><th>Capability</th><th>Free (available now)</th><th>Pro (planned)</th></tr></thead>
+          <tbody>
+            <tr><td>Complete IDS-Bolt engine, local CLI / WASM / offline browser app</td><td><span class="chip pass">YES</span></td><td><span class="chip pass">YES</span></td></tr>
+            <tr><td>JSON failures with GlobalId, #STEP id, IFC type, facet and reason</td><td><span class="chip pass">YES</span></td><td><span class="chip pass">YES</span></td></tr>
+            <tr><td>Basic self-contained HTML report + local GUID failure table</td><td><span class="chip pass">YES</span></td><td><span class="chip pass">Branded executive templates (planned)</span></td></tr>
+            <tr><td>Browser exports: CSV, printable HTML, JSON — all failures locally</td><td><span class="chip pass">YES</span></td><td><span class="chip pass">YES</span></td></tr>
+            <tr><td>SARIF 2.1.0 for GitHub / GitLab Code Scanning</td><td><span class="chip pass">BETA NOW</span> CLI <code>--sarif</code></td><td>Supported output + CI templates (planned)</td></tr>
+            <tr><td>Country / client IDS rule packs and version support</td><td>Community examples</td><td>Planned pack service</td></tr>
+            <tr><td>Priority support / SLA and signed Windows/Linux builds</td><td>—</td><td>Planned</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btnrow">
+        <a class="btn accent" id="proCta" href="https://github.com/pabloagudo01/ids-bolt/issues/new?title=IDS-Bolt%20Pro%20%2F%20team%20interest&amp;body=Hi%21%20I%20am%20interested%20in%20IDS-Bolt%20for%20my%20team.%0A%0A-%20Use%20case%20%28rule%20packs%20%2F%20corporate%20reports%20%2F%20support%20%2F%20Windows-CI%20licensing%20%2F%20other%29%3A%0A-%20Team%20size%3A%0A-%20Current%20IDS%2FIFC%20workflow%3A%0A%0APlease%20do%20not%20include%20confidential%20model%20data%20or%20personal%20details%20you%20do%20not%20want%20public%20on%20GitHub." rel="noopener">Pro / team interest (open a prefilled GitHub issue)</a>
+        <a class="btn" id="issuesLink" href="https://github.com/pabloagudo01/ids-bolt/issues" rel="noopener">Request rule packs, corporate reports, support or Windows/CI licensing on GitHub Issues</a>
+      </div>
+      <p class="small muted" style="margin-bottom:0">No price is charged and no paid plan is active. The Pro/team button opens a prefilled public GitHub issue in your browser if you choose to click it; using the free validator never requires an email address, GitHub account or card.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="legal">
+      <b>Legal notice.</b> IDS-Bolt is an independent implementation of the open buildingSMART IDS 1.0 specification. It is not affiliated with, endorsed by, or sponsored by buildingSMART International. This is beta software for local use, provided “as is”, without SLA or legal warranty. Files are processed entirely in your browser and are never uploaded; this page makes no external network requests to validate.
+    </div>
+    <p>Engine: <code>idsbolt_api.wasm</code> (<span id="wasmSize">~0.75 MB</span>, wasm32-wasip1, C++17, zero third-party dependencies) — the same engine as the CLI, which passes 334/334 official buildingSMART IDS 1.0 test cases. Deterministic JSON, no telemetry, no cookies, no analytics.</p>
+    <p>IDS-Bolt 1.1.0 · <a href="https://github.com/pabloagudo01/ids-bolt" id="repoLinkFoot" rel="noopener">source repository</a> · <a href="#validator">back to validator</a></p>
+  </footer>
+</div>
+
+
+
+<script>
+const SAMPLES = {
+  pass: {
+    ifcName: "sample_wall_pass.ifc", idsName: "sample_wall_isexternal.ids",
+    ifc: "SVNPLTEwMzAzLTIxOwpIRUFERVI7CkZJTEVfREVTQ1JJUFRJT04oKCdWaWV3RGVmaW5pdGlvbiBbQ29vcmRpbmF0aW9uVmlld10nKSwnMjsxJyk7CkZJTEVfTkFNRSgnY2FzZS5pZmMnLCcyMDI2LTEyLTIxVDAwOjAwOjAwJywoJycpLCgnJyksJ0lEUy1Cb2x0IGRpcnR5IGNvcnB1cycsJycsJycpOwpGSUxFX1NDSEVNQSgoJ0lGQzQnKSk7CkVORFNFQzsKREFUQTsKIzE9SUZDUFJPSkVDVCgnRzAwMDAwMDAwMDAwMDAwMDAwMDAwMScsJCwnUHJvaicsJCwkLCQsJCwkLCQpOwojMj1JRkNTSVRFKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDAyJywkLCdTaXRlJywkLCQsJCwkLCQsLkVMRU1FTlQuLCQsJCwkLCQsJCk7CiMzPUlGQ0JVSUxESU5HKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDAzJywkLCdCdWlsZGluZyBBJywkLCQsJCwkLCQsLkVMRU1FTlQuLCQsJCwkKTsKIzQ9SUZDQlVJTERJTkdTVE9SRVkoJ0cwMDAwMDAwMDAwMDAwMDAwMDAwMDQnLCQsJ0xldmVsIDEnLCQsJCwkLCQsJCwuRUxFTUVOVC4sJCk7CiMxMD1JRkNXQUxMKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDEwJywkLCdXYWxsLTEnLCQsJCwkLCQsJCwuU1RBTkRBUkQuKTsKIzExPUlGQ1dBTEwoJ0cwMDAwMDAwMDAwMDAwMDAwMDAwMTEnLCQsJ1dhbGwtMicsJCwkLCQsJCwkLC5TT0xJRFdBTEwuKTsKIzIwPUlGQ1BST1BFUlRZU0lOR0xFVkFMVUUoJ0lzRXh0ZXJuYWwnLCQsSUZDQk9PTEVBTiguVC4pLCQpOwojMjE9SUZDUFJPUEVSVFlTSU5HTEVWQUxVRSgnRmlyZVJhdGluZycsJCxJRkNMQUJFTCgnRUk2MCcpLCQpOwojMjI9SUZDUFJPUEVSVFlTSU5HTEVWQUxVRSgnVGhlcm1hbFRyYW5zbWl0dGFuY2UnLCQsSUZDUkVBTCgwLjI0KSwkKTsKIzIzPUlGQ1BST1BFUlRZU0VUKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDIzJywkLCdQc2V0X1dhbGxDb21tb24nLCQsKCMyMCwjMjEsIzIyKSk7CiMyND1JRkNSRUxERUZJTkVTQllQUk9QRVJUSUVTKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDI0JywkLCQsJCwoIzEwLCMxMSksIzIzKTsKIzMwPUlGQ1JFTEFHR1JFR0FURVMoJ0cwMDAwMDAwMDAwMDAwMDAwMDAwMzAnLCQsJCwkLCMxLCgjMikpOwojMzE9SUZDUkVMQUdHUkVHQVRFUygnRzAwMDAwMDAwMDAwMDAwMDAwMDAzMScsJCwkLCQsIzIsKCMzKSk7CiMzMj1JRkNSRUxBR0dSRUdBVEVTKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDMyJywkLCQsJCwjMywoIzQpKTsKIzMzPUlGQ1JFTENPTlRBSU5FRElOU1BBVElBTFNUUlVDVFVSRSgnRzAwMDAwMDAwMDAwMDAwMDAwMDAzMycsJCwkLCQsKCMxMCwjMTEpLCM0KTsKRU5EU0VDOwpFTkQtSVNPLTEwMzAzLTIxOwo=",
+    ids: "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGlkcyB4bWxucz0iaHR0cDovL3N0YW5kYXJkcy5idWlsZGluZ3NtYXJ0Lm9yZy9JRFMiIHhtbG5zOnhzPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lEUyBodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lEUy8xLjAvaWRzLnhzZCI+CiAgPGluZm8+PHRpdGxlPklEUy1Cb2x0IGRpcnR5IGNvcnB1cyBjYXNlPC90aXRsZT48dmVyc2lvbj4xLjA8L3ZlcnNpb24+PC9pbmZvPgogIDxzcGVjaWZpY2F0aW9ucz4KPHNwZWNpZmljYXRpb24gbmFtZT0iV2FsbCBJc0V4dGVybmFsIiBpZmNWZXJzaW9uPSJJRkM0Ij48YXBwbGljYWJpbGl0eSBtYXhPY2N1cnM9InVuYm91bmRlZCI+PGVudGl0eT48bmFtZT48c2ltcGxlVmFsdWU+SUZDV0FMTDwvc2ltcGxlVmFsdWU+PC9uYW1lPjwvZW50aXR5PjwvYXBwbGljYWJpbGl0eT48cmVxdWlyZW1lbnRzPjxwcm9wZXJ0eSBkYXRhVHlwZT0iSUZDQk9PTEVBTiI+PHByb3BlcnR5U2V0PjxzaW1wbGVWYWx1ZT5Qc2V0X1dhbGxDb21tb248L3NpbXBsZVZhbHVlPjwvcHJvcGVydHlTZXQ+PGJhc2VOYW1lPjxzaW1wbGVWYWx1ZT5Jc0V4dGVybmFsPC9zaW1wbGVWYWx1ZT48L2Jhc2VOYW1lPjx2YWx1ZT48c2ltcGxlVmFsdWU+dHJ1ZTwvc2ltcGxlVmFsdWU+PC92YWx1ZT48L3Byb3BlcnR5PjwvcmVxdWlyZW1lbnRzPjwvc3BlY2lmaWNhdGlvbj4KICA8L3NwZWNpZmljYXRpb25zPgo8L2lkcz4K"
+  },
+  fail: {
+    ifcName: "sample_wall_fail.ifc", idsName: "sample_wall_loadbearing.ids",
+    ifc: "SVNPLTEwMzAzLTIxOwpIRUFERVI7CkZJTEVfREVTQ1JJUFRJT04oKCdWaWV3RGVmaW5pdGlvbiBbQ29vcmRpbmF0aW9uVmlld10nKSwnMjsxJyk7CkZJTEVfTkFNRSgnY2FzZS5pZmMnLCcyMDI2LTEyLTIxVDAwOjAwOjAwJywoJycpLCgnJyksJ0lEUy1Cb2x0IGRpcnR5IGNvcnB1cycsJycsJycpOwpGSUxFX1NDSEVNQSgoJ0lGQzQnKSk7CkVORFNFQzsKREFUQTsKIzE9SUZDUFJPSkVDVCgnRzAwMDAwMDAwMDAwMDAwMDAwMDAwMScsJCwnUHJvaicsJCwkLCQsJCwkLCQpOwojMj1JRkNTSVRFKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDAyJywkLCdTaXRlJywkLCQsJCwkLCQsLkVMRU1FTlQuLCQsJCwkLCQsJCk7CiMzPUlGQ0JVSUxESU5HKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDAzJywkLCdCdWlsZGluZyBBJywkLCQsJCwkLCQsLkVMRU1FTlQuLCQsJCwkKTsKIzQ9SUZDQlVJTERJTkdTVE9SRVkoJ0cwMDAwMDAwMDAwMDAwMDAwMDAwMDQnLCQsJ0xldmVsIDEnLCQsJCwkLCQsJCwuRUxFTUVOVC4sJCk7CiMxMD1JRkNXQUxMKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDEwJywkLCdXYWxsLTEnLCQsJCwkLCQsJCwuU1RBTkRBUkQuKTsKIzExPUlGQ1dBTEwoJ0cwMDAwMDAwMDAwMDAwMDAwMDAwMTEnLCQsJ1dhbGwtMicsJCwkLCQsJCwkLC5TT0xJRFdBTEwuKTsKIzIwPUlGQ1BST1BFUlRZU0lOR0xFVkFMVUUoJ0lzRXh0ZXJuYWwnLCQsSUZDQk9PTEVBTiguVC4pLCQpOwojMjE9SUZDUFJPUEVSVFlTSU5HTEVWQUxVRSgnRmlyZVJhdGluZycsJCxJRkNMQUJFTCgnRUk2MCcpLCQpOwojMjI9SUZDUFJPUEVSVFlTSU5HTEVWQUxVRSgnVGhlcm1hbFRyYW5zbWl0dGFuY2UnLCQsSUZDUkVBTCgwLjI0KSwkKTsKIzIzPUlGQ1BST1BFUlRZU0VUKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDIzJywkLCdQc2V0X1dhbGxDb21tb24nLCQsKCMyMCwjMjEsIzIyKSk7CiMyND1JRkNSRUxERUZJTkVTQllQUk9QRVJUSUVTKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDI0JywkLCQsJCwoIzEwLCMxMSksIzIzKTsKIzMwPUlGQ1JFTEFHR1JFR0FURVMoJ0cwMDAwMDAwMDAwMDAwMDAwMDAwMzAnLCQsJCwkLCMxLCgjMikpOwojMzE9SUZDUkVMQUdHUkVHQVRFUygnRzAwMDAwMDAwMDAwMDAwMDAwMDAzMScsJCwkLCQsIzIsKCMzKSk7CiMzMj1JRkNSRUxBR0dSRUdBVEVTKCdHMDAwMDAwMDAwMDAwMDAwMDAwMDMyJywkLCQsJCwjMywoIzQpKTsKIzMzPUlGQ1JFTENPTlRBSU5FRElOU1BBVElBTFNUUlVDVFVSRSgnRzAwMDAwMDAwMDAwMDAwMDAwMDAzMycsJCwkLCQsKCMxMCwjMTEpLCM0KTsKRU5EU0VDOwpFTkQtSVNPLTEwMzAzLTIxOwo=",
+    ids: "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGlkcyB4bWxucz0iaHR0cDovL3N0YW5kYXJkcy5idWlsZGluZ3NtYXJ0Lm9yZy9JRFMiIHhtbG5zOnhzPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYSIgeG1sbnM6eHNpPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxL1hNTFNjaGVtYS1pbnN0YW5jZSIgeHNpOnNjaGVtYUxvY2F0aW9uPSJodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lEUyBodHRwOi8vc3RhbmRhcmRzLmJ1aWxkaW5nc21hcnQub3JnL0lEUy8xLjAvaWRzLnhzZCI+CiAgPGluZm8+PHRpdGxlPklEUy1Cb2x0IGRpcnR5IGNvcnB1cyBjYXNlPC90aXRsZT48dmVyc2lvbj4xLjA8L3ZlcnNpb24+PC9pbmZvPgogIDxzcGVjaWZpY2F0aW9ucz4KPHNwZWNpZmljYXRpb24gbmFtZT0iV2FsbCBMb2FkQmVhcmluZyIgaWZjVmVyc2lvbj0iSUZDNCI+PGFwcGxpY2FiaWxpdHkgbWF4T2NjdXJzPSJ1bmJvdW5kZWQiPjxlbnRpdHk+PG5hbWU+PHNpbXBsZVZhbHVlPklGQ1dBTEw8L3NpbXBsZVZhbHVlPjwvbmFtZT48L2VudGl0eT48L2FwcGxpY2FiaWxpdHk+PHJlcXVpcmVtZW50cz48cHJvcGVydHkgZGF0YVR5cGU9IklGQ0JPT0xFQU4iPjxwcm9wZXJ0eVNldD48c2ltcGxlVmFsdWU+UHNldF9XYWxsQ29tbW9uPC9zaW1wbGVWYWx1ZT48L3Byb3BlcnR5U2V0PjxiYXNlTmFtZT48c2ltcGxlVmFsdWU+TG9hZEJlYXJpbmc8L3NpbXBsZVZhbHVlPjwvYmFzZU5hbWU+PHZhbHVlPjxzaW1wbGVWYWx1ZT50cnVlPC9zaW1wbGVWYWx1ZT48L3ZhbHVlPjwvcHJvcGVydHk+PC9yZXF1aXJlbWVudHM+PC9zcGVjaWZpY2F0aW9uPgogIDwvc3BlY2lmaWNhdGlvbnM+CjwvaWRzPgo="
+  }
+};
+
+"use strict";
+// ---------------------- SINGLE CONFIGURATION BLOCK ----------------------
+// Edit launch.config.json and run `python3 tools/build_site.py` to rebuild.
+const LAUNCH_CONFIG = Object.freeze({
+  contactEmail: "",
+  repoUrl: "https://github.com/pabloagudo01/ids-bolt",
+  siteUrl: "https://pabloagudo01.github.io/ids-bolt",
+  proUrl: "https://github.com/pabloagudo01/ids-bolt/issues/new?title=IDS-Bolt%20Pro%20%2F%20team%20interest&body=Hi%21%20I%20am%20interested%20in%20IDS-Bolt%20for%20my%20team.%0A%0A-%20Use%20case%20%28rule%20packs%20%2F%20corporate%20reports%20%2F%20support%20%2F%20Windows-CI%20licensing%20%2F%20other%29%3A%0A-%20Team%20size%3A%0A-%20Current%20IDS%2FIFC%20workflow%3A%0A%0APlease%20do%20not%20include%20confidential%20model%20data%20or%20personal%20details%20you%20do%20not%20want%20public%20on%20GitHub.",
+  issuesUrl: "https://github.com/pabloagudo01/ids-bolt/issues",
+  version: "1.1.0"
+});
+// -----------------------------------------------------------------------
+
+(function applyConfig() {
+  const setHref = (id, url) => { const e = document.getElementById(id); if (e) e.href = url; };
+  setHref("repoNav", LAUNCH_CONFIG.repoUrl);
+  setHref("repoLinkFoot", LAUNCH_CONFIG.repoUrl);
+  setHref("issuesLink", LAUNCH_CONFIG.issuesUrl);
+  setHref("proCta", LAUNCH_CONFIG.proUrl);
+  // No personal email is exposed: the Pro/team CTA is a prefilled public GitHub issue.
+  if (typeof window.IDSBOLT_WASM_B64 === "string") {
+    const offline = document.getElementById("offlineLink");
+    if (offline) offline.hidden = true;
+  }
+})();
+
+const OVER_LIMIT_MB = 200;
+const OVER_LIMIT_BYTES = OVER_LIMIT_MB * 1024 * 1024;
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+// Minimal WASI shim: the engine is stdlib C++ compiled for wasm32-wasip1. It never opens
+// files here (inputs are passed as buffers), only stdio and process init are needed.
+function makeWasiImports(getMem) {
+  const dv = () => new DataView(getMem().buffer);
+  return {
+    wasi_snapshot_preview1: {
+      args_sizes_get: (a, b) => { dv().setUint32(a, 0, true); dv().setUint32(b, 0, true); return 0; },
+      args_get: () => 0,
+      environ_sizes_get: (a, b) => { dv().setUint32(a, 0, true); dv().setUint32(b, 0, true); return 0; },
+      environ_get: () => 0,
+      fd_close: () => 0,
+      fd_prestat_get: () => 8,
+      fd_prestat_dir_name: () => 8,
+      fd_seek: () => 8,
+      fd_write: (fd, iovs, n, nwritten) => {
+        const m = new Uint8Array(getMem().buffer);
+        const d = new DataView(getMem().buffer);
+        let total = 0;
+        for (let i = 0; i < n; i++) {
+          const p = d.getUint32(iovs + i * 8, true), l = d.getUint32(iovs + i * 8 + 4, true);
+          if (fd === 2 && total < 4096) {
+            const take = Math.min(l, 4096 - total);
+            lastStderr += new TextDecoder().decode(m.subarray(p, p + take));
+          }
+          total += l;
+        }
+        d.setUint32(nwritten, total, true);
+        return 0;
+      },
+      poll_oneoff: () => 52,
+      proc_exit: (code) => { throw new Error("WASI proc_exit(" + code + ")"); }
+    }
+  };
+}
+let lastStderr = "";
+let enginePromise = null;
+
+async function loadEngine() {
+  if (enginePromise) return enginePromise;
+  enginePromise = (async () => {
+    let bytes;
+    if (typeof window.IDSBOLT_WASM_B64 === "string") {
+      bytes = b64ToBytes(window.IDSBOLT_WASM_B64);
+    } else {
+      const res = await fetch("idsbolt_api.wasm", { cache: "force-cache" });
+      if (!res.ok) throw new Error("Could not load idsbolt_api.wasm (HTTP " + res.status + ")");
+      bytes = new Uint8Array(await res.arrayBuffer());
+    }
+    const module = await WebAssembly.compile(bytes);
+    let memory = null;
+    const instance = await WebAssembly.instantiate(module, makeWasiImports(() => memory));
+    memory = instance.exports.memory;
+    instance.exports._initialize();
+    if (instance.exports.idsbolt_abi_version() !== 2) throw new Error("Unexpected IDS-Bolt WASM ABI (expected 2)");
+    return { exports: instance.exports, memory: instance.exports.memory, wasmBytes: bytes.length };
+  })();
+  return enginePromise;
+}
+
+// Runs the engine on in-memory buffers. `maxFailures`: 0 = unlimited. `allowOversize`
+// disables the 200 MB in-memory guard only after the browser warning is confirmed.
+async function runCheck(ifcBytes, idsBytes, ifcLabel, idsLabel, maxFailures, allowOversize) {
+  const eng = await loadEngine();
+  const x = eng.exports;
+  const mem = () => new DataView(x.memory.buffer);
+  const enc = new TextEncoder();
+  x.idsbolt_wasm_set_max_failures(maxFailures >>> 0);
+  x.idsbolt_wasm_set_max_file_mb(allowOversize ? 0 : OVER_LIMIT_MB);
+  const ifcPtr = x.malloc(Math.max(1, ifcBytes.length));
+  const idsPtr = x.malloc(Math.max(1, idsBytes.length));
+  new Uint8Array(x.memory.buffer).set(ifcBytes, ifcPtr);
+  new Uint8Array(x.memory.buffer).set(idsBytes, idsPtr);
+  const lab1 = enc.encode(ifcLabel + "\0"), lab2 = enc.encode(idsLabel + "\0");
+  const l1 = x.malloc(lab1.length), l2 = x.malloc(lab2.length);
+  new Uint8Array(x.memory.buffer).set(lab1, l1);
+  new Uint8Array(x.memory.buffer).set(lab2, l2);
+  const stats = x.malloc(16), outLenPtr = x.malloc(4);
+  let outCap = 4 * 1024 * 1024;
+  let outPtr = x.malloc(outCap);
+  lastStderr = "";
+  const t0 = performance.now();
+  let rc = x.idsbolt_wasm_check(l1, ifcPtr, ifcBytes.length, l2, idsPtr, idsBytes.length, outPtr, outCap, outLenPtr, stats, stats + 4, stats + 8, stats + 12);
+  let outLen = mem().getUint32(outLenPtr, true);
+  if (outLen > outCap) {  // large full export: retry once with an exact-size buffer
+    x.free(outPtr);
+    outCap = outLen;
+    outPtr = x.malloc(outCap);
+    rc = x.idsbolt_wasm_check(l1, ifcPtr, ifcBytes.length, l2, idsPtr, idsBytes.length, outPtr, outCap, outLenPtr, stats, stats + 4, stats + 8, stats + 12);
+    outLen = mem().getUint32(outLenPtr, true);
+  }
+  const ms = performance.now() - t0;
+  const text = new TextDecoder().decode(new Uint8Array(x.memory.buffer, outPtr, outLen));
+  const res = {
+    rc, ms, text,
+    entities: mem().getUint32(stats, true), specsTotal: mem().getUint32(stats + 4, true),
+    specsPassed: mem().getUint32(stats + 8, true), specsFailed: mem().getUint32(stats + 12, true)
+  };
+  x.free(ifcPtr); x.free(idsPtr); x.free(l1); x.free(l2); x.free(stats); x.free(outLenPtr); x.free(outPtr);
+  return res;
+}
+
+// ------------------------------- UI -------------------------------
+const $ = (id) => document.getElementById(id);
+let ifcFile = null, idsFile = null, lastRun = null;
+
+function fmtBytes(n) {
+  if (n >= 1048576) return (n / 1048576).toFixed(2) + " MB";
+  if (n >= 1024) return (n / 1024).toFixed(1) + " KB";
+  return n + " B";
+}
+function setStatus(msg, isErr) { const s = $("status"); s.textContent = msg || ""; s.className = isErr ? "err" : ""; }
+function updateSizeWarn() {
+  const w = $("sizeWarn");
+  if (ifcFile && ifcFile.size > OVER_LIMIT_BYTES) {
+    w.textContent = "Warning: this IFC file is " + fmtBytes(ifcFile.size) + ", above the " + OVER_LIMIT_MB +
+      " MB safety limit. Validation runs entirely in memory with no file-size guard and may crash or exhaust this tab's memory. Click “Validate locally” to confirm, or choose a smaller file.";
+    w.hidden = false;
+  } else {
+    w.textContent = ""; w.hidden = true;
+  }
+}
+function updateButtons() { $("runBtn").disabled = !(ifcFile && idsFile); }
+function setFiles(ifc, ids) {
+  ifcFile = ifc; idsFile = ids;
+  $("ifcName").textContent = ifc ? ifc.name : "Drop a .ifc file here or click";
+  $("ifcMeta").textContent = ifc ? fmtBytes(ifc.size) : "STEP / ISO 10303-21 · IFC2X3 / IFC4 / IFC4X3";
+  $("idsName").textContent = ids ? ids.name : "Drop a .ids file here or click";
+  $("idsMeta").textContent = ids ? fmtBytes(ids.size) : "buildingSMART IDS 1.0 XML";
+  $("dropIfc").classList.toggle("filled", !!ifc);
+  $("dropIds").classList.toggle("filled", !!ids);
+  updateSizeWarn();
+  updateButtons();
+}
+function wireDrop(zoneId, inputId, which) {
+  const zone = $(zoneId), input = $(inputId);
+  zone.addEventListener("click", () => input.click());
+  zone.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+  input.addEventListener("change", () => { if (input.files[0]) acceptFile(which, input.files[0]); });
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+  zone.addEventListener("drop", (e) => {
+    e.preventDefault(); zone.classList.remove("over");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) acceptFile(which, f);
+  });
+}
+function acceptFile(which, file) {
+  if (which === "ifc") setFiles(file, idsFile); else setFiles(ifcFile, file);
+  setStatus("Ready: " + file.name + " — click “Validate locally”.", false);
+}
+function blobFile(name, b64, type) { return new File([b64ToBytes(b64)], name, { type: type }); }
+
+wireDrop("dropIfc", "ifcInput", "ifc");
+wireDrop("dropIds", "idsInput", "ids");
+
+$("samplePass").addEventListener("click", async () => {
+  setFiles(blobFile(SAMPLES.pass.ifcName, SAMPLES.pass.ifc, "application/octet-stream"),
+           blobFile(SAMPLES.pass.idsName, SAMPLES.pass.ids, "application/xml"));
+  await runValidation();
+});
+$("sampleFail").addEventListener("click", async () => {
+  setFiles(blobFile(SAMPLES.fail.ifcName, SAMPLES.fail.ifc, "application/octet-stream"),
+           blobFile(SAMPLES.fail.idsName, SAMPLES.fail.ids, "application/xml"));
+  await runValidation();
+});
+$("resetBtn").addEventListener("click", () => {
+  setFiles(null, null); $("results").textContent = ""; setStatus("", false);
+  $("ifcInput").value = ""; $("idsInput").value = "";
+  lastRun = null;
+});
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+
+function baseName(name) { return (name || "model").replace(/\.[^.]+$/, "") || "model"; }
+
+function exportButtonsHtmlDisabled() { return true; }
+
+function renderResult(res, ifcName, idsName) {
+  const root = $("results");
+  root.textContent = "";
+  if (res.rc === 2) {
+    lastRun = null;
+    const box = el("div", "summary");
+    box.appendChild(el("span", "badge fail", "INPUT ERROR"));
+    const d = el("div");
+    d.appendChild(el("div", "", res.text || lastStderr || "Unknown error"));
+    box.appendChild(d);
+    root.appendChild(box);
+    return;
+  }
+  let doc;
+  try { doc = JSON.parse(res.text); } catch (e) {
+    setStatus("Internal error: engine produced invalid JSON (" + e.message + ")", true);
+    return;
+  }
+  lastRun.displayDoc = doc;
+  lastRun.displayRes = res;
+
+  const sum = el("div", "summary");
+  sum.appendChild(el("span", "badge " + (doc.passed ? "pass" : "fail"), doc.passed ? "PASS" : "FAIL"));
+  const stats = el("div", "stats");
+  const addStat = (k, v) => { const s = el("div", "stat"); s.appendChild(el("div", "k", k)); s.appendChild(el("div", "v", v)); stats.appendChild(s); };
+  addStat("Validated in", res.ms.toFixed(1) + " ms");
+  addStat("IFC schema", doc.schema || "?");
+  addStat("Entities", Number(doc.entities).toLocaleString("en-US"));
+  addStat("Specifications", doc.summary.passed + " / " + doc.summary.specifications + " passed");
+  addStat("Total failures", Number(doc.total_failures).toLocaleString("en-US"));
+  sum.appendChild(stats);
+  root.appendChild(sum);
+
+  const exports = el("div", "exports");
+  const mkBtn = (id, text) => { const b = el("button", "", text); b.id = id; b.type = "button"; return b; };
+  const csvBtn = mkBtn("csvBtn", "Download CSV");
+  const htmlBtn = mkBtn("htmlBtn", "Download HTML Report");
+  const jsonBtn = mkBtn("jsonBtn", "Download JSON");
+  exports.appendChild(csvBtn); exports.appendChild(htmlBtn); exports.appendChild(jsonBtn);
+  exports.appendChild(el("span", "hint", "Exports re-run locally with limit 0 (all failures) and keep GUID, #STEP id, IFC type, facet and reason."));
+  root.appendChild(exports);
+  csvBtn.addEventListener("click", () => downloadExport("csv"));
+  htmlBtn.addEventListener("click", () => downloadExport("html"));
+  jsonBtn.addEventListener("click", () => downloadExport("json"));
+
+  if (doc.returned_failures < doc.total_failures) {
+    root.appendChild(el("div", "notice",
+      "Display limited to the first " + doc.returned_failures + " of " + doc.total_failures +
+      " failures (limit " + doc.failure_limit + "). Downloads always include all failures; choose “All (0)” in the failure detail limit to see them all on screen too."));
+  }
+
+  root.appendChild(el("h3", "", "Specifications"));
+  const tw = el("div", "tablewrap");
+  const table = el("table");
+  const thead = el("thead"); const hr = el("tr");
+  ["#", "Specification", "Result", "Applicable", "Failed entities", "Failures recorded"].forEach((h, i) => {
+    hr.appendChild(el("th", i >= 3 ? "num" : "", h));
+  });
+  thead.appendChild(hr); table.appendChild(thead);
+  const tb = el("tbody");
+  (doc.specifications || []).forEach((s, i) => {
+    const tr = el("tr");
+    tr.appendChild(el("td", "num", String(i + 1)));
+    const tdName = el("td");
+    tdName.appendChild(el("div", "", s.name || "(unnamed specification)"));
+    if (s.identifier) tdName.appendChild(el("div", "small muted", "id: " + s.identifier));
+    if (s.invalid) tdName.appendChild(el("div", "small", "invalid IDS"));
+    tr.appendChild(tdName);
+    const tdRes = el("td"); tdRes.appendChild(el("span", "chip " + (s.passed ? "pass" : "fail"), s.passed ? "PASS" : "FAIL")); tr.appendChild(tdRes);
+    tr.appendChild(el("td", "num", String(s.applicable)));
+    tr.appendChild(el("td", "num", String(s.failed)));
+    tr.appendChild(el("td", "num", String(s.total_failures)));
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb); tw.appendChild(table); root.appendChild(tw);
+
+  const head = el("div", "tablehead");
+  head.appendChild(el("h3", "", "Failures (" + doc.returned_failures + " shown)"));
+  const searchWrap = el("label", "search", "Filter ");
+  const search = document.createElement("input");
+  search.id = "failSearch"; search.type = "search"; search.placeholder = "GUID, #STEP id, IFC type, spec, reason…";
+  searchWrap.appendChild(search);
+  head.appendChild(searchWrap);
+  root.appendChild(head);
+
+  const ftw = el("div", "tablewrap"); ftw.id = "failTableWrap";
+  const ftable = el("table"); ftable.id = "failTable";
+  const fthead = el("thead"); const fhr = el("tr");
+  ["Specification", "GlobalId", "#STEP ID", "IFC type", "Facet", "Reason"].forEach((h) => fhr.appendChild(el("th", "", h)));
+  fthead.appendChild(fhr); ftable.appendChild(fthead);
+  const ftb = el("tbody"); ftb.id = "failTableBody";
+  let rowCount = 0;
+  (doc.specifications || []).forEach((s) => {
+    (s.failures || []).forEach((f) => {
+      rowCount++;
+      const tr = el("tr"); tr.className = "fail-row";
+      const guid = f.guid || "";
+      const stepId = f.step_id ? "#" + f.step_id : "";
+      const ifcType = f.ifc_type || "";
+      const facet = f.facet || "";
+      const reason = f.message || "";
+      const specName = s.name || "(unnamed specification)";
+      tr.dataset.search = [specName, guid, stepId, ifcType, facet, reason].join(" ").toLowerCase();
+      tr.appendChild(el("td", "", specName));
+      const tdGuid = el("td"); const codeGuid = el("code", "guid", guid || "—"); tdGuid.appendChild(codeGuid); tr.appendChild(tdGuid);
+      tr.appendChild(el("td", "num mono", stepId || "—"));
+      tr.appendChild(el("td", "", ifcType || "—"));
+      tr.appendChild(el("td", "", facet || "—"));
+      tr.appendChild(el("td", "", reason));
+      ftb.appendChild(tr);
+    });
+  });
+  ftable.appendChild(ftb); ftw.appendChild(ftable); root.appendChild(ftw);
+  if (rowCount === 0) root.appendChild(el("p", "muted small", "No failures returned."));
+  const count = el("div", "small muted", "Showing " + rowCount + " of " + doc.returned_failures + " returned failures (search filters the table).");
+  count.id = "failCount";
+  root.appendChild(count);
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    ftb.querySelectorAll("tr.fail-row").forEach((tr) => {
+      const hit = !q || tr.dataset.search.includes(q);
+      tr.hidden = !hit;
+      if (hit) visible++;
+    });
+    count.textContent = "Showing " + visible + " of " + rowCount + " rows (search filter active).";
+  });
+  root.appendChild(el("div", "foot",
+    "Files: " + ifcName + " + " + idsName + " · processed locally in this tab · " + fmtBytes(res.text.length) + " JSON report received from the engine."));
+}
+
+$("runBtn").addEventListener("click", runValidation);
+
+async function runValidation() {
+  if (!ifcFile || !idsFile) return;
+  let allowOversize = false;
+  if (ifcFile.size > OVER_LIMIT_BYTES) {
+    updateSizeWarn();
+    const ok = window.confirm("This IFC file is " + fmtBytes(ifcFile.size) + ", above the " + OVER_LIMIT_MB +
+      " MB safety limit. Validation runs entirely in memory and may crash or exhaust the tab. Continue anyway?");
+    if (!ok) {
+      setStatus("Validation cancelled: file exceeds the " + OVER_LIMIT_MB + " MB browser safety limit.", true);
+      return;
+    }
+    allowOversize = true;
+  }
+  const btn = $("runBtn");
+  btn.disabled = true;
+  $("results").textContent = "";
+  lastRun = null;
+  setStatus("Loading WebAssembly engine…", false);
+  try {
+    const eng = await loadEngine();
+    $("wasmSize").textContent = fmtBytes(eng.wasmBytes);
+    setStatus("Reading files into memory…", false);
+    const [ifcBuf, idsBuf] = await Promise.all([ifcFile.arrayBuffer(), idsFile.arrayBuffer()]);
+    const ifcBytes = new Uint8Array(ifcBuf), idsBytes = new Uint8Array(idsBuf);
+    const displayLimit = parseInt($("limitSel").value, 10) || 0;
+    lastRun = {
+      ifcBytes, idsBytes, ifcName: ifcFile.name, idsName: idsFile.name,
+      allowOversize, displayLimit, displayDoc: null, displayRes: null, fullDoc: null, fullRes: null
+    };
+    setStatus("Validating locally — " + fmtBytes(ifcBuf.byteLength) + " IFC against " + idsFile.name + "…", false);
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+    const res = await runCheck(ifcBytes, idsBytes, ifcFile.name, idsFile.name, displayLimit, allowOversize);
+    if (res.rc === 2) {
+      renderResult(res, ifcFile.name, idsFile.name);
+      setStatus("Input rejected: " + (res.text || lastStderr), true);
+    } else {
+      renderResult(res, ifcFile.name, idsFile.name);
+      setStatus("Done — validated locally in " + res.ms.toFixed(1) + " ms. Nothing was uploaded.", false);
+    }
+  } catch (err) {
+    lastRun = null;
+    setStatus("Error: " + (err && err.message ? err.message : String(err)), true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function ensureFullDoc() {
+  if (!lastRun) throw new Error("Run a validation first.");
+  if (lastRun.fullDoc) return lastRun.fullDoc;
+  setStatus("Preparing complete export (limit 0 — all failures) locally…", false);
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+  const res = await runCheck(lastRun.ifcBytes, lastRun.idsBytes, lastRun.ifcName, lastRun.idsName, 0, lastRun.allowOversize);
+  if (res.rc === 2) throw new Error(res.text || lastStderr || "Export failed");
+  const doc = JSON.parse(res.text);
+  lastRun.fullDoc = doc;
+  lastRun.fullRes = res;
+  setStatus("Complete export ready — all " + doc.returned_failures + " failures included. Nothing was uploaded.", false);
+  return doc;
+}
+
+function csvCell(value) {
+  const s = value === null || value === undefined ? "" : String(value);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function makeCsv(doc) {
+  const lines = ["spec_name,status,guid,step_id,ifc_type,facet,message"];
+  (doc.specifications || []).forEach((s) => {
+    const name = s.name || "(unnamed specification)";
+    if (s.passed) {
+      lines.push([name, "PASS", "", "", "", "", ""].map(csvCell).join(","));
+    } else if (s.failures && s.failures.length) {
+      s.failures.forEach((f) => {
+        lines.push([name, "FAIL", f.guid || "", f.step_id || "", f.ifc_type || "", f.facet || "", f.message || ""].map(csvCell).join(","));
+      });
+    } else {
+      lines.push([name, "FAIL", "", "", "", "", ""].map(csvCell).join(","));
+    }
+  });
+  return lines.join("\r\n") + "\r\n";
+}
+
+function escHtml(value) {
+  return String(value === null || value === undefined ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function makeHtmlReport(doc, run, generatedAt) {
+  const passed = doc.summary.passed, total = doc.summary.specifications;
+  const badgeCls = doc.passed ? "pass" : "fail";
+  let specs = "";
+  (doc.specifications || []).forEach((s, i) => {
+    specs += '<div class="card"><h2>' + (i + 1) + ". " + escHtml(s.name || "(unnamed specification)") +
+      ' <span class="' + (s.passed ? "ok" : "bad") + '">' + (s.passed ? "PASS" : "FAIL") + "</span></h2>" +
+      '<div class="tag">applicable: ' + s.applicable + " &middot; failed entities: " + s.failed +
+      " &middot; failures recorded: " + s.total_failures +
+      (s.identifier ? " &middot; id: " + escHtml(s.identifier) : "") +
+      (s.invalid ? " &middot; <b>invalid IDS</b>" : "") + "</div>";
+    if (s.failures && s.failures.length) {
+      specs += '<table><thead><tr><th>GlobalId</th><th class="num">#STEP ID</th><th>IFC type</th><th>Facet</th><th>Reason</th></tr></thead><tbody>';
+      s.failures.forEach((f) => {
+        specs += "<tr><td><code>" + escHtml(f.guid || "—") + '</code></td><td class="num">' +
+          (f.step_id ? "#" + escHtml(f.step_id) : "—") + "</td><td>" + escHtml(f.ifc_type || "—") +
+          "</td><td>" + escHtml(f.facet || "—") + "</td><td>" + escHtml(f.message || "") + "</td></tr>";
+      });
+      specs += "</tbody></table>";
+    }
+    specs += "</div>";
+  });
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    "<title>IDS-Bolt report — " + escHtml(run.ifcName) + "</title><style>" +
+    "body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}" +
+    ".wrap{max-width:1180px;margin:0 auto;padding:28px 20px}header{border-bottom:1px solid #334155;padding-bottom:16px;margin-bottom:20px}" +
+    "h1{margin:0 0 6px;font-size:24px}h2{font-size:16px;margin:22px 0 8px}.muted{color:#94a3b8;font-size:13px}" +
+    ".badge{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:700;margin:14px 0}" +
+    ".pass{background:#064e3b;color:#6ee7b7;border:1px solid #10b981}.fail{background:#7f1d1d;color:#fecaca;border:1px solid #ef4444}" +
+    ".card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 16px;margin:10px 0}" +
+    ".card h2{font-size:15px;margin:0 0 6px}.ok{color:#34d399}.bad{color:#f87171}.tag{font-size:12px;color:#94a3b8}" +
+    "table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #334155;vertical-align:top}" +
+    "th{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:.04em}td.num,th.num{text-align:right}" +
+    "code{background:#0b1220;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}" +
+    ".toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.toolbar button{font:inherit;font-weight:600;border-radius:8px;padding:8px 14px;border:1px solid #2563eb;background:#1d4ed8;color:#fff;cursor:pointer}" +
+    "@media print{body{background:#fff;color:#111}.toolbar{display:none}.card{background:#fff;border-color:#ccc}.muted,.tag,th{color:#444}.bad{color:#b91c1c}.ok{color:#047857}code{background:#f3f4f6}.pass{background:#dcfce7;color:#166534}.fail{background:#fee2e2;color:#991b1b}th,td{border-color:#ddd}}" +
+    "</style></head><body><div class=\"wrap\">" +
+    '<div class="toolbar"><button type="button" onclick="window.print()">Print / Save as PDF</button></div>' +
+    "<header><h1>IDS-Bolt — IDS 1.0 validation report</h1>" +
+    '<div class="muted">Generated: <b>' + escHtml(generatedAt) + "</b> &middot; IDS-Bolt <b>v" + escHtml(LAUNCH_CONFIG.version) + "</b></div>" +
+    '<div class="muted">IFC model: <code>' + escHtml(run.ifcName) + "</code> &middot; schema <b>" + escHtml(doc.schema || "?") +
+    "</b> &middot; " + Number(doc.entities || 0).toLocaleString("en-US") + " entities &middot; IDS: <code>" + escHtml(run.idsName) + "</code></div>" +
+    '<span class="badge ' + badgeCls + '">' + (doc.passed ? "PASS" : "FAIL") + "</span>" +
+    '<div class="muted">' + passed + " / " + total + " specifications passed &middot; " + Number(doc.total_failures || 0) +
+    " total failures &middot; complete export (failure_limit=" + doc.failure_limit + ") &middot; 100% local, no upload</div></header>" +
+    '<div class="card"><h2>Executive summary</h2><div class="tag">' + passed + " of " + total +
+    " IDS specifications passed. " + Number(doc.total_failures || 0) +
+    " failure(s) are listed below with GlobalId, #STEP id, IFC type, facet and exact reason. Model: " + escHtml(run.ifcName) +
+    "; specification: " + escHtml(run.idsName) + ".</div></div>" + specs +
+    '<div class="muted">Generated locally in the browser by IDS-Bolt ' + escHtml(LAUNCH_CONFIG.version) +
+    ". No files were uploaded. Independent implementation of IDS 1.0; not affiliated with or endorsed by buildingSMART International.</div>" +
+    "</div></body></html>\n";
+}
+
+function downloadText(filename, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+async function downloadExport(kind) {
+  if (!lastRun) return;
+  try {
+    const doc = await ensureFullDoc();
+    const base = baseName(lastRun.ifcName);
+    if (kind === "csv") {
+      downloadText(base + ".idsbolt.csv", makeCsv(doc), "text/csv;charset=utf-8");
+    } else if (kind === "html") {
+      downloadText(base + ".idsbolt.html", makeHtmlReport(doc, lastRun, new Date().toISOString()), "text/html;charset=utf-8");
+    } else {
+      downloadText(base + ".idsbolt.json", JSON.stringify(doc, null, 2) + "\n", "application/json;charset=utf-8");
+    }
+  } catch (err) {
+    setStatus("Export error: " + (err && err.message ? err.message : String(err)), true);
+  }
+}
+
+</script>
+</body>
+</html>

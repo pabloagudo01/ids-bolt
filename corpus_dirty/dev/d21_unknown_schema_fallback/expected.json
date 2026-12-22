@@ -1,0 +1,13 @@
+{
+ "case": "d21_unknown_schema_fallback",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Fallback wall",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}

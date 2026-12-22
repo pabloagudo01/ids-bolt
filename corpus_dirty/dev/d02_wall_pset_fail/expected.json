@@ -1,0 +1,13 @@
+{
+ "case": "d02_wall_pset_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Wall LoadBearing",
+   "passed": false,
+   "applicable": 2,
+   "failed": 2
+  }
+ ]
+}

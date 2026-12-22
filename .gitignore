@@ -1,0 +1,26 @@
+# Build outputs
+build/
+build-cmake/
+dist/
+idsbolt
+idsbolt.exe
+/idsbolt.wasm
+/idsbolt_api.wasm
+*.o
+*.obj
+*.log
+smoke.json
+smoke.sarif
+smoke.html
+
+# Local test evidence / screenshots (kept out of the public launch repo)
+tests/artifacts/
+tests/fuzz_report.json
+tests/sanitizer_report.json
+tests/chrome_site_report.json
+
+# Editor / OS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

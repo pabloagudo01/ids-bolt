@@ -1,0 +1,13 @@
+{
+ "case": "h13_classification_occurrence_override_fail",
+ "exit_code": 1,
+ "passed": false,
+ "specs": [
+  {
+   "name": "Type classification overridden",
+   "passed": false,
+   "applicable": 1,
+   "failed": 1
+  }
+ ]
+}

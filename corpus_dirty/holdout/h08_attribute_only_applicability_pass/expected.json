@@ -1,0 +1,13 @@
+{
+ "case": "h08_attribute_only_applicability_pass",
+ "exit_code": 0,
+ "passed": true,
+ "specs": [
+  {
+   "name": "Wall-1 by attribute",
+   "passed": true,
+   "applicable": 1,
+   "failed": 0
+  }
+ ]
+}
