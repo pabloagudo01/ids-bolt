@@ -2,7 +2,7 @@
   "liveUrl": "https://pabloagudo01.github.io/ids-bolt/",
   "repoUrl": "https://github.com/pabloagudo01/ids-bolt",
   "chrome": "Chrome/159.0.8154.113",
-  "startedAt": "2026-12-22T10:11:18.050Z",
+  "startedAt": "2026-12-22T10:25:16.472Z",
   "http": {
     "root": {
       "url": "https://pabloagudo01.github.io/ids-bolt/",
@@ -50,9 +50,9 @@
       "status": 200,
       "ok": true,
       "contentType": "application/wasm",
-      "contentLengthHeader": "196130",
+      "contentLengthHeader": "196112",
       "bytes": 782743,
-      "sha256": "ac743fd55d56604aae4c597a015ebd41225db375836efca4cfb1df792de15ff1",
+      "sha256": "1c219dc2f1f9d96d060d8606a0d3cf7248fbfbdd7b0f4e10d5e93ae2be2ae8e4",
       "matchesLocalSite": true
     },
     "idsbolt_standalone.html": {
@@ -61,9 +61,9 @@
       "status": 200,
       "ok": true,
       "contentType": "text/html; charset=utf-8",
-      "contentLengthHeader": "310687",
+      "contentLengthHeader": "310661",
       "bytes": 1095935,
-      "sha256": "b95d36fe9da1861be5da7e549481a79ca4523a0cbb6d87040e4a8d7fc2f4a9d1",
+      "sha256": "453ae5dae6d697ef774c2fe6ba158665e02f032c7481e41fbc61071eacf7bcc7",
       "matchesLocalSite": true
     }
   },
@@ -79,7 +79,7 @@
         },
         "sampleFail": {
           "badge": "FAIL",
-          "status": "Done — validated locally in 0.8 ms. Nothing was uploaded.",
+          "status": "Done — validated locally in 0.6 ms. Nothing was uploaded.",
           "rows": [
             [
               "Wall LoadBearing",
@@ -150,7 +150,7 @@
         "schependomlaan": {
           "badge": "FAIL",
           "stats": {
-            "Validated in": "201.6 ms",
+            "Validated in": "201.4 ms",
             "IFC schema": "IFC2X3",
             "Entities": "714,485",
             "Specifications": "18 / 38 passed",
@@ -166,13 +166,13 @@
             "attribute requirement failed on #56 IfcProject []"
           ],
           "notice": "Display limited to the first 100 of 7832 failures (limit 100). Downloads always include all failures; choose “All (0)” in the failure detail limit to see them all on screen too.",
-          "status": "Done — validated locally in 201.6 ms. Nothing was uploaded.",
+          "status": "Done — validated locally in 201.4 ms. Nothing was uploaded.",
           "wasmSize": "764.4 KB",
           "specPassed": 18,
           "specRows": 38,
-          "wallMsIncludingFileRead": 675,
-          "waitMs": 672,
-          "inTabMs": 201.6
+          "wallMsIncludingFileRead": 666,
+          "waitMs": 659,
+          "inTabMs": 201.4
         }
       },
       "chrome": "Chrome/159.0.8154.113",
@@ -189,5 +189,5 @@
   },
   "failures": [],
   "ok": true,
-  "finishedAt": "2026-12-22T10:11:22.471Z"
+  "finishedAt": "2026-12-22T10:25:21.421Z"
 }

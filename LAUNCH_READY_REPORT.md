@@ -94,7 +94,7 @@ Driver: `node tools/live_site_test.mjs` (stock Chrome headless 159.0.8154.113 + 
 | 150-failure fixture | UI default limit shows 100/150 + notice; selecting “All (0)” shows 150; CSV/JSON exports re-run at limit 0 with all 150 failures |
 | Drag & drop `.ifc` | synthetic drop updates filename to `dropped.ifc` |
 | >200 MB warning | synthetic 201 MB metadata shows explicit amber warning; 49 MB file shows no warning |
-| **49 MB Schependomlaan.ifc + 38 specs** | **FAIL**, **18 / 38** specs pass, 714,485 entities, **201.6 ms in-tab**, 675 ms wall incl. file read, 7,832 total failures, UI first 100 with notice; first row GUID `344O7vICcwH8qAEnwJDjSU` / `#56` / `IfcProject` / `attribute` / exact reason |
+| **49 MB Schependomlaan.ifc + 38 specs** | **FAIL**, **18 / 38** specs pass, 714,485 entities, **201.4 ms in-tab**, 666 ms wall incl. file read, 7,832 total failures, UI first 100 with notice; first row GUID `344O7vICcwH8qAEnwJDjSU` / `#56` / `IfcProject` / `attribute` / exact reason |
 | Download CSV (Schependomlaan, limit 0 re-run) | 1,188,507 B, 7,851 lines = header + 7,832 FAIL rows + 18 PASS spec rows; header `spec_name,status,guid,step_id,ifc_type,facet,message` |
 | Download HTML Report | self-contained printable HTML, executive summary, UTC date, filenames, IDS-Bolt **v1.1.0**, GUID table; 1,653,185 B |
 | Download JSON | 2,054,532 B; `failure_limit=0`, `total_failures=returned_failures=7,832`, structured `{step_id,guid,ifc_type,facet,message}` failures |
